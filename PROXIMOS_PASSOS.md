@@ -3,6 +3,11 @@
 Estado: **versão salva 62** (TeamCreate, Saved), **não publicado**, nenhum Robux gasto. Testes da v62 em Play com Output limpo (ver `fase9-ledger.md`, seção "Pistas, robôs em circuito, visuais de nível e VIP/Robux", e `RELATORIO_FINAL.md`, seção 6).
 Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.md`, `agente1-mecanicas-fabrica-ia.md`, `agente2-visual-dentro-do-pc.md`, `capturas/`.
 
+## Ajuste v63b (versão 74)
+- `MENU_STYLE` em `ClientMain` define glifo e cor de cada item do rail (`menuVisuals[id].color`); `refreshMenuActive` usa essa cor. Para mudar um ícone ou cor, edite só `MENU_STYLE`.
+- Antes de capturar a tela de carregamento de novo: `StarterGui.LoadingScreen:SetAttribute("HoldSeconds", 9)` e depois remova o atributo (o `LoadingController` lê `HoldSeconds` e soma ao tempo mínimo de 2,2 s).
+- Capturas da versão: `capturas/v63_c_tela_carregamento.jpg`, `capturas/v63_d_rail_icones.jpg`, `capturas/v63_a_hud_nova.jpg`.
+
 ## O que mudou na v63 (preservar)
 - **HUD nova em `StarterPlayerScripts.ClientMain`:** `TopBar` (marca + `Chips` com `UIListLayout` em `LayoutOrder` + `StatusPill`), `MenuBar` (painel com `Grid` e `UIGridLayout` 52 × 54, 11 botões `Btn_<id>` com `Icon`/`Caption`), `menuVisuals` + `refreshMenuActive` para o item ativo. Não volte para a coluna de botões de texto.
 - **Escala por distância:** `hudFar` interpolado por `distanceFactor()` (70·S → 260·S studs do `plot:GetPivot()`); `topBarScale`, `menuScale` e `collectScale` usam esse fator. O layout responsivo (`refreshHudLayout`) fixa as posições de `factoryBar`, `toast`, `eventInfo`, `offlineGui`, `rebirthTip` — se mudar a altura do topo, ajuste esses números.
