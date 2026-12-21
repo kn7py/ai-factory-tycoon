@@ -1,6 +1,6 @@
 # Relatório Final — AI Factory Tycoon (Fases 0 a 11)
 
-Lugar: "Experiência sem título" (placeId 103997380388950, universeId 10791850326) — Studio em modo Edit, salvo na nuvem via TeamCreate (`save_place` status Saved). Não publicado. API Services ligado no Studio pelo dono. Versão salva mais recente: 45 (feedback de tester: 16 plots com 8 espelhados atrás do spawn, Diretor R6 alto, quadros e GPU detalhados, robô operário detalhado, torres com janelas neon sobre o Ground ampliado e 3 modelos de IA em Robux; inclui a correção da carga do DataStore da v42).
+Lugar: "Experiência sem título" (placeId 103997380388950, universeId 10791850326) — Studio em modo Edit, salvo na nuvem via TeamCreate (`save_place` status Saved). Não publicado. API Services ligado no Studio pelo dono. Versão salva mais recente: 46 (vitrine de GPUs 3D na Loja e mais detalhes no mapa: holograma do núcleo de IA, outdoors, drones, árvores de dados, letreiros e pontes nas torres, beacons e trilhas de neon no chão; inclui os 16 plots espelhados, o Diretor R6, as GPUs/robô detalhados e os 3 modelos de IA em Robux da v45 e a correção da carga do DataStore da v42).
 
 ## 1. Resumo do jogo (3 linhas)
 
@@ -130,6 +130,14 @@ Mudanças feitas no Edit e o que foi conferido em Play (usuário de teste maybek
 - **Contagens no Edit (v45):** Workspace 6.334 BaseParts — Plots 5.280 (16 × 330), Lobby 411, Background 641; 16/16 plots com `PlotDetails.HiDetail` (44 peças por plot: IhsBase/IhsPlate, 10 pinos dourados de CPU, 4 cantos neon, 4 sensores, 2 DataPipe + glow, 2 postes com lâmpada em (±43,-41), 6 conduítes + glow em x=±46,4 e 2 faixas de entrada); `PlotTemplate` com 330.
 - **Outros testes da sessão:** recompensa offline real de +1.22K tokens (7m 34s fora) e código ROBO (+1 robô; conquistas Primeiro Robô +15 gemas e Código Secreto +10) funcionaram; `GEMAS` 70, `RATE` 11/s, `Plot_1` de maybekn7. Console final: só avisos do MCP ao mudar o tipo da câmera para as capturas; nenhum erro do jogo.
 
+### 3.9 Visuais da Loja (GPUs) e mais detalhes no mapa (v46)
+- **Loja (`ClientMain`):** novo banner "AI FACTORY TECH STORE" com gradiente e a vitrine "GPUs — QUANTO MAIS TECNOLÓGICA, MAIS RÁPIDA" em grade 2×2 de cards com imagens 3D em `ViewportFrame` (modelos montados no cliente por `buildShowcaseGpu`, com câmera própria e balanço suave via `PivotTo` no Heartbeat): GPU Básica (laranja, 2 ventoinhas, PCB), GPU Avançada (vermelha, 3 ventoinhas, aletas/backplate), GPU Neural (escura, 3 ventoinhas RGB ciano/roxo/rosa, heatpipes de cobre, LEDs) e GPU Singularidade (preta/dourada, 2 ventoinhas grandes e núcleo quântico central com anéis). Os cards mostram o status real: "No seu plot: Nível N" (Básica/Avançada), "Disponível no seu plot" ou "Requer Modelo Cientista"; Neural e Singularidade são "Conceito de laboratório"/"Conceito lendário". As seções MODELOS DE IA (ROBUX), PASSES e PACOTES DE GEMAS foram mantidas.
+- **Lobby (`Lobby.LobbyDetail.MapDetail`, 154 BaseParts):** holograma do núcleo de IA sobre o spawn (0,34,-12): chip 10×10 com 24 pinos dourados, placa neon ciano, die dourado, 2 anéis de 16 barras neon (ciano/rosa, com atributo Pulse), feixe de luz e 4 orbes; outdoors com SurfaceGui "DADOS → TOKENS" (-92,12,24) e "MODELOS DE IA" (92,12,24); placas "PLOTS 1-8" (40,5.5,84) e "PLOTS 9-16" (-40,5.5,-84); 6 drones flutuantes com rotores neon; 4 árvores de dados high-tech em (±62, ±60).
+- **Torres (`Background.BackgroundDetail`, 105 BaseParts):** 20 letreiros de neon no topo das torres (AI CORE, DATA HUB, QUANTUM, GPU LAB, NEURAL NET, TOKEN BANK, ROBOTICS, CLOUD 9, DEEP MIND, HOLO STUDIO, SERVER FARM, SINGULARITY, GPU FOUNDRY, AI FACTORY, DATA VAULT, NEURAL LINK, TECH PARK, AI TOWER, CORE LAB, HYPERION) com SurfaceGui; 7 pontes suspensas entre torres (4 atrás, 3 na frente) com faixas neon e luzes; 50 beacons neon pulsantes no topo das antenas.
+- **Chão (`Workspace.GroundDetail`, 46 BaseParts):** 14 linhas de neon nos corredores entre plots (frente e fundos, x = -336..336) com nós dourados; 6 trilhas radiais ao redor do lobby (0°, 45°, 135°, 180°, 225°, 315°) com nós.
+- **Testes em Play (v46):** Output só com `[Boot]`, `[Analytics] entry`, `[Analytics] first_purchase | maquinas=19`, `[Analytics] first_server | servidores=2`, `[Client] HUD pronto` (sem erros de script); HUD, LoadingDone e HudReady ok; MapDetail/BackgroundDetail/GroundDetail presentes no cliente; 792 partes com Pulse (682 + 110 novas); recompensa offline real +7.96K tokens (25m 17s). Loja aberta por clique real no botão LOJA: banner + 4 cards de GPU renderizados (captura `v46_loja_gpus.jpg`). Capturas do mapa: `v46_lobby_geral.jpg` (vista aérea), `v46_lobby_chip.jpg` (anéis/chip e plots de fundos), `v46_torres.jpg` (letreiros, pontes e beacons) e `v46_corredor.jpg` (linha de neon no corredor central).
+- **Edit (v46):** Workspace 6.639 BaseParts — Plots 5.280; Lobby 565 (411 + 154); Background 746 (641 + 105); GroundDetail 46; `ClientMain` com 1.692 linhas.
+
 ## 4. Capturas de tela
 
 - Lobby: `C:\Users\User\RobloxStudio\capturas\lobby.png` — HUD, menu lateral, tutorial 1/4, botão COLETAR, placares, logo e evento de Natal.
@@ -138,6 +146,7 @@ Mudanças feitas no Edit e o que foi conferido em Play (usuário de teste maybek
 - Celular (iPhone 13, Device Simulator, retrato): `C:\Users\User\RobloxStudio\capturas\mobile_iphone13_retrato.png` (lobby) e `C:\Users\User\RobloxStudio\capturas\mobile_plot_retrato.png` (Plot_1).
 - Tela de carregamento com barra e dica: `C:\Users\User\RobloxStudio\capturas\loading.png` (desktop) e `C:\Users\User\RobloxStudio\capturas\loading_mobile_retrato.png` (iPhone 13 retrato).
 - v45 (feedback de tester): `capturas\v43_quadros.jpg` (3 quadros do lobby), `capturas\v43_diretor.jpg` (Diretor R6), `capturas\v43_plots_atras.jpg` (8 plots espelhados e torres ao fundo), `capturas\v43_gpu.jpg` (close da GPU Básica) e `capturas\v43_robo.jpg` (robô operário visto de cima).
+- v46 (loja e mapa): `capturas\v46_loja_gpus.jpg` (vitrine de GPUs na Loja), `capturas\v46_lobby_geral.jpg`, `capturas\v46_lobby_chip.jpg`, `capturas\v46_torres.jpg` e `capturas\v46_corredor.jpg`.
 
 ## 5. Pendências que dependem do dono
 
