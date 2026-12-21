@@ -3,6 +3,16 @@
 Estado: **versão salva 62** (TeamCreate, Saved), **não publicado**, nenhum Robux gasto. Testes da v62 em Play com Output limpo (ver `fase9-ledger.md`, seção "Pistas, robôs em circuito, visuais de nível e VIP/Robux", e `RELATORIO_FINAL.md`, seção 6).
 Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.md`, `agente1-mecanicas-fabrica-ia.md`, `agente2-visual-dentro-do-pc.md`, `capturas/`.
 
+## O que mudou na v63 (preservar)
+- **HUD nova em `StarterPlayerScripts.ClientMain`:** `TopBar` (marca + `Chips` com `UIListLayout` em `LayoutOrder` + `StatusPill`), `MenuBar` (painel com `Grid` e `UIGridLayout` 52 × 54, 11 botões `Btn_<id>` com `Icon`/`Caption`), `menuVisuals` + `refreshMenuActive` para o item ativo. Não volte para a coluna de botões de texto.
+- **Escala por distância:** `hudFar` interpolado por `distanceFactor()` (70·S → 260·S studs do `plot:GetPivot()`); `topBarScale`, `menuScale` e `collectScale` usam esse fator. O layout responsivo (`refreshHudLayout`) fixa as posições de `factoryBar`, `toast`, `eventInfo`, `offlineGui`, `rebirthTip` — se mudar a altura do topo, ajuste esses números.
+- **Portal de códigos:** `ProximityPromptService.PromptTriggered` abre `codes` quando o prompt é `Lobby.CodePortal.CodeButton`. O `renderCodes` usa cartões e um `TextBox` chamado `CodeBox`.
+- **Tela inicial:** `StarterGui.LoadingScreen.LoadingController` (layout terminal) e o `SurfaceGui` de `Workspace.Lobby.LogoBoard` com `PixelsPerStud = 48` (sem `CanvasSize` fixo).
+- **Décor:** `PlotDetails.Decor` em cada plot e no `PlotTemplate` (52 peças, atributos `DecoOff`/`DecoRot`, posicionadas pelo pivô do plot).
+- **Robôs:** `RobotService` com `JOINTS`, `walkPhase`, `mode = walk|work`, `Sparks` na ponta da ferramenta, animação a 30 Hz e `plotHasViewer` (230·S studs).
+- **Passes novos:** `sprint` (WalkSpeed 22) e `saltoTurbo` (JumpPower 80) em `MonetizationConfig`, aplicados por `applyMovement` no cliente; `ProductId = 0` até o dono criar os game passes.
+- **Versão salva:** 72.
+
 ## O que mudou na v62 (preservar)
 - **Pistas:** `PlotDetails.RobotTrack` (16 segmentos + 4 setas) nos 16 plots e no `PlotTemplate`; `Lobby.LobbyDetail.GuideArrows` (18 setas nas pontes/passarelas).
 - **Robôs (`RobotService`, 248 linhas):** circuito fechado Catmull-Rom de 96 pontos em volta do núcleo (`TRACK_LOCAL`, 184,8 studs, `plot:GetPivot():PointToWorldSpace`), 9–12 studs/s, balanço leve; `want = clamp(robo + vip, 0, max) + extraRobots`.
