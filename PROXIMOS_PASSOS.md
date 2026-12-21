@@ -51,4 +51,6 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **Aba RANKING removida.** O `LeaderboardService` e os placares do lobby continuam.
 - **Quadro verde:** era o `SelectionImageObject` (moldura quadrada lime). Não mexa na cor/tamanho dele sem testar teclado e controle.
 - **Rótulos por distância:** o loop lê `BillboardGui` com nome `Label` ou `NameTag`. Se criar um rótulo com outro nome, ele não encolhe.
-- **Imagens dos modelos:** só `capturas/modelos/modelo_neural.jpg` existe. Gerar Quantum e Singularidade, subir como asset e ligar no cartão.
+- **Imagens dos modelos:** `capturas/modelos/modelo_neural.jpg`, `modelo_quantum.jpg` e `modelo_singularidade.jpg` já estão no repositório. Para ligar no cartão da loja falta: subir cada JPG no Creator Hub (Asset Manager, exige experiência publicada ou permissão de upload), pegar o `rbxassetid://`, e acrescentar um `ImageLabel` em `showcaseCard`/`renderPassRow` do `ClientMain` — hoje os cartões são só texto, não têm campo de imagem.
+- **Robôs e pista conferidos em Play** com 3 robôs de perfil sintético (modos `work`/`wave`/`walk`, sobre a pista nova). Captura em `capturas/v64_robos_plot.jpg`. Parar o Play descarta os robôs de teste; nada foi gravado no DataStore.
+- **Nada voando:** varredura da v64 não achou peça solta nem objeto de teste esquecido.

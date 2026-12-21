@@ -209,6 +209,21 @@ Depois da Parte 2, foram listados próximos passos (com o porquê), revisados (i
 ### Segurança
 Varredura de padrões perigosos em todos os scripts (loadstring, HttpGet, setfenv, require por id, InsertService, URLs): **nenhum**. Os únicos `GetAsync`/`Prompt*` são o DataStore por `player.UserId` e a compra de passes/produtos no `ShopService`. O quadro verde não era falha de segurança: era estilo do selo de seleção.
 
+### Verificação em Play dos robôs e da pista (v64)
+- Perfil sintético (`machines.robo = 3`, `_G.__testRobotService`), instância nova de `RobotService`/`PlotService` no datamodel do MCP: **o DataStore real não foi tocado**. Os 3 robôs nasceram com 37 peças cada no `Plot_1`.
+- Modos vistos: `work`, `wave` e `walk` alternando; juntas do torso e o pulinho do aceno aparecem; `sparks` presente na ferramenta.
+- Pista: os robôs andam sobre a faixa ciano com as setas lime, e a curva da pista pintada coincide com o caminho percorrido (mesmo `TRACK_LOCAL`).
+- Para a foto os 3 robôs foram travados (`entry.speed = 0`) em fila na pista oeste, com modos `wave`, `work` e `walk`, e a câmera foi deslocada por `Humanoid.CameraOffset` para o avatar não tapar a cena.
+- Captura: `capturas/v64_robos_plot.jpg`.
+
+### Itens voando (v64)
+- Nenhuma peça não ancorada; nenhum objeto solto fora das áreas conhecidas (só as nuvens de `SkyDetail`, que são decorativas); nenhuma peça de teste/debug esquecida.
+- As 744 peças acima de y=12 são torres, antenas, placas e detalhes de máquina, todos presos ao seu modelo.
+- O "bloco amarelo" grande que aparece nas capturas é o `RebirthRing` (anel dourado do altar) visto de perto, não um objeto solto.
+
+### Imagens dos modelos
+- `capturas/modelos/modelo_neural.jpg`, `modelo_quantum.jpg` e `modelo_singularidade.jpg` (1024×1024, low-poly no estilo do jogo).
+- **O que falta para ligar no cartão da loja:** (1) subir cada JPG como asset no Creator Hub (Asset Manager > Imagens/Decals; exige uma experiência publicada ou permissão de upload na conta); (2) copiar o `rbxassetid://<id>` de cada uma; (3) `showcaseCard` e `renderPassRow` no `ClientMain` são só texto, então é preciso acrescentar um `ImageLabel` (com `UICorner` 12 e `ScaleType = Crop`) e preencher `Image` com os IDs — hoje nenhum cartão tem campo de imagem; (4) repetir o mesmo id nas GPUs equivalentes, se o dono quiser.
+
 ### Pendências
-- Imagens dos modelos: só o **Modelo Neural** foi gerado (`capturas/modelos/modelo_neural.jpg`). O gerador recusou Quantum e Singularidade por estar ocupado. Falta subir as imagens como asset e ligar no cartão da loja.
-- Capturas: `capturas/v64_aba_vip.jpg`. Falta uma captura boa da pista nova e dos robôs a animar.
+- Nada pendente da v64 além de subir as imagens como asset e criar um `ImageLabel` nos cartões. `ProductId = 0` em todos os passes/produtos até o dono criar os IDs reais.
