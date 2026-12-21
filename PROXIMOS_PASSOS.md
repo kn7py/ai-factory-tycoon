@@ -25,6 +25,12 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **VIP/Robux:** `MonetizationConfig` (passes `vip`, `x2Tokens`, `autoCollect`, `x2Data` + 3 modelos; produtos `gems100/500/1200`, `pacoteInicio`, `boost1h`; todos `ProductId = 0`), `EconomyService` (x2Data ×2, vip ×1,25 em clique e dados/s, +1 robô, `extraRobots`), `DataService` (defaults `x2Data`, `extraRobots`), `ShopService` (pagamento genérico com reversão), `ClientMain.renderShop` (seção VIP, PASSES, PACOTES E BOOSTS).
 - **Não mexer:** nomes/posições de `Plots/Plot_1..16`, `Lobby`, `Ground` (1400×4×860 em (0,−4,10)), `PlotTemplate`; atributos `Pulse` antigos; `Background` (as torres podem ser re-tematizadas). Regras do projeto: pt-BR, sem plugins, não publicar, não gastar Robux, `save_place` ao fim de cada etapa, testar em Play com Output limpo.
 
+## Ajuste v65 (versão 82)
+- **Miniatura nos modelos:** `renderPassRow` cria `ModelImage` (56×56, `UICorner` 10, `ScaleType = Crop`) para linhas com `pass.Model`. Ids na tabela `MODEL_IMAGES` do `ClientMain`. Sem id, aparece o marcador N/Q/S.
+- **Atalhos:** E coleta, L loja, F fábrica, C config, Esc fecha. Ficam no fim do `ClientMain` (`UserInputService.InputBegan`). O gamepad continua no `ContextActionService`.
+- **Retorno da compra:** a aba Fábrica mostra `• paga em …` em cada máquina e `★ MELHOR COMPRA` na de menor retorno entre as liberadas. A conta vem de `estimateRates`, uma cópia cliente do `EconomyService.computeRates`; se a fórmula do servidor mudar, atualize as duas.
+- **Captura:** `capturas/v65_loja_modelos.jpg`.
+
 ## Próximos passos, do mais útil ao menos útil
 
 1. **Publicar o lugar e configurar os IDs reais em `MonetizationConfig`.** Por quê: hoje o jogo existe só no Studio e todos os itens estão com `ProductId = 0` ("Indisponível"); sem IDs não há receita nem VIP/Robux funcionando para os jogadores. Criar os Game Passes (vip, x2Tokens, autoCollect, x2Data, modeloNeural, modeloQuantum, modeloSingularidade) e os Developer Products (gems100/500/1200, pacoteInicio, boost1h) no painel do Roblox, colar os IDs e publicar o lugar (o DataStore é o mesmo `PlayerData_v1`/`Receipts_v1`).
@@ -51,6 +57,6 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **Aba RANKING removida.** O `LeaderboardService` e os placares do lobby continuam.
 - **Quadro verde:** era o `SelectionImageObject` (moldura quadrada lime). Não mexa na cor/tamanho dele sem testar teclado e controle.
 - **Rótulos por distância:** o loop lê `BillboardGui` com nome `Label` ou `NameTag`. Se criar um rótulo com outro nome, ele não encolhe.
-- **Imagens dos modelos:** `capturas/modelos/modelo_neural.jpg`, `modelo_quantum.jpg` e `modelo_singularidade.jpg` já estão no repositório. Para ligar no cartão da loja falta: subir cada JPG no Creator Hub (Asset Manager, exige experiência publicada ou permissão de upload), pegar o `rbxassetid://`, e acrescentar um `ImageLabel` em `showcaseCard`/`renderPassRow` do `ClientMain` — hoje os cartões são só texto, não têm campo de imagem.
+- **Imagens dos modelos:** `capturas/modelos/modelo_neural.jpg`, `modelo_quantum.jpg` e `modelo_singularidade.jpg` já estão no repositório. O cartão já tem imagem: suba cada JPG no Creator Hub (Asset Manager), copie o número do `rbxassetid://` e cole na tabela `MODEL_IMAGES` do `ClientMain` (procure por `MODEL_IMAGES`, logo acima de `renderPassRow`). Só o número, sem prefixo.
 - **Robôs e pista conferidos em Play** com 3 robôs de perfil sintético (modos `work`/`wave`/`walk`, sobre a pista nova). Captura em `capturas/v64_robos_plot.jpg`. Parar o Play descarta os robôs de teste; nada foi gravado no DataStore.
 - **Nada voando:** varredura da v64 não achou peça solta nem objeto de teste esquecido.

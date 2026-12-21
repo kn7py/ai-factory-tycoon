@@ -225,5 +225,30 @@ Varredura de padrões perigosos em todos os scripts (loadstring, HttpGet, setfen
 - `capturas/modelos/modelo_neural.jpg`, `modelo_quantum.jpg` e `modelo_singularidade.jpg` (1024×1024, low-poly no estilo do jogo).
 - **O que falta para ligar no cartão da loja:** (1) subir cada JPG como asset no Creator Hub (Asset Manager > Imagens/Decals; exige uma experiência publicada ou permissão de upload na conta); (2) copiar o `rbxassetid://<id>` de cada uma; (3) `showcaseCard` e `renderPassRow` no `ClientMain` são só texto, então é preciso acrescentar um `ImageLabel` (com `UICorner` 12 e `ScaleType = Crop`) e preencher `Image` com os IDs — hoje nenhum cartão tem campo de imagem; (4) repetir o mesmo id nas GPUs equivalentes, se o dono quiser.
 
+## v65 — miniatura nos modelos, atalhos de teclado e retorno da compra (versão salva 82)
+
+### Imagens dos modelos no cartão da loja
+- Cada linha de modelo (`renderPassRow`, só quando `pass.Model`) ganhou um `ImageLabel` `ModelImage` de 56×56 em (8, 20), `UICorner` 10, `UIStroke` na cor da linha e `ScaleType = Crop`.
+- Enquanto o id não existe, o espaço mostra um marcador com a letra do modelo (N, Q, S) e fundo quase transparente. O texto (nome e descrição) começa em x=72 e para antes do botão.
+- **Onde colar os ids:** no `StarterPlayerScripts.ClientMain`, na tabela `MODEL_IMAGES` (logo acima de `renderPassRow`, procure por `MODEL_IMAGES`). Troque o `0` de cada linha pelo número do asset:
+  - `modeloNeural = 0` → id do Modelo Neural
+  - `modeloQuantum = 0` → id do Modelo Quantum
+  - `modeloSingularidade = 0` → id do Modelo Singularidade
+- Cola só o número (ex.: `1234567890`). O código monta sozinho o `rbxassetid://`. Também aceita o texto completo `rbxassetid://1234567890`.
+- As imagens precisam estar na mesma conta do lugar ou liberadas para uso; se o id for de outra conta e não estiver liberado, o cartão fica com a moldura vazia.
+- As GPUs da vitrine continuam em 3D (`ViewportFrame`), não usam `MODEL_IMAGES`.
+- Captura: `capturas/v65_loja_modelos.jpg` (as 3 linhas com as miniaturas e o marcador N/Q/S).
+
+### Atalhos de teclado
+- `UserInputService.InputBegan` no fim do `ClientMain`: **E** coleta, **L** loja, **F** fábrica, **C** config, **Esc** fecha o painel. Eventos já tratados pela UI são ignorados (`gameProcessed`).
+- O gamepad continua no `ContextActionService` (`CollectGamepad`, `ClosePanelGamepad`).
+- Um toast lembra os atalhos 8 s depois de o jogador entrar.
+- Testado em Play: a tecla F abriu o painel da fábrica e a tecla L abriu a loja.
+
+### Retorno da compra na aba Fábrica
+- `estimateRates` repete no cliente a conta do `EconomyService.computeRates` (mesmas constantes e mesmos multiplicadores) e `paybackSeconds` calcula o tempo que o próximo nível leva para pagar o custo.
+- Cada linha mostra `• paga em 13m 32s` depois do custo. A melhor compra ganha `★ MELHOR COMPRA` em dourado; só entram máquinas já liberadas (modelo e nível de fábrica).
+- Limites: usa `state.cores` no lugar de `coresTotal` e ignora `extraRobots` e boost, então o número é uma estimativa. Se o `EconomyService` mudar de fórmula, mude `estimateRates` também.
+
 ### Pendências
-- Nada pendente da v64 além de subir as imagens como asset e criar um `ImageLabel` nos cartões. `ProductId = 0` em todos os passes/produtos até o dono criar os IDs reais.
+- `ProductId = 0` em todos os passes/produtos até o dono criar os IDs reais. O cartão de modelo já aceita a imagem; falta só o id.
