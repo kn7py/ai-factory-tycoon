@@ -252,3 +252,69 @@ Varredura de padrões perigosos em todos os scripts (loadstring, HttpGet, setfen
 
 ### Pendências
 - `ProductId = 0` em todos os passes/produtos até o dono criar os IDs reais. O cartão de modelo já aceita a imagem; falta só o id.
+
+## v66 — correção dos atalhos de teclado (versão salva 83)
+
+### O que foi testado em Play (antes da correção)
+| Teste | Resultado |
+|---|---|
+| Tecla **C** | Abria o painel com o título `Label` e 1 filho. Conteúdo velho, sem a aba de configurações. |
+| Tecla **Esc** com painel aberto | O painel continua aberto (`Panel.Visible=true`). O menu do Roblox abre (`GuiService.MenuIsOpen=true`). |
+| Tecla **L** duas vezes | A loja continua aberta (`Title=LOJA`, 20 filhos). Reabre em vez de fechar. |
+
+### Causas
+- **C:** o mapa `SHORTCUT_PANELS` mandava `C` para `"config"`, mas o id da aba é `"settings"` (veja `panelDefs`). `openPanel("config")` abria o painel e `renderPanelNow` saía cedo, porque `panelDefs["config"]` não existe. O painel ficava com o conteúdo anterior.
+- **Esc:** o Roblox usa Esc para o próprio menu. O evento chega com `gameProcessed = true` e o código saía antes de ver a tecla, por causa do `if gameProcessed then return end`. Também abre o menu do Roblox ao mesmo tempo.
+- **L duas vezes:** o atalho chamava `openPanel` direto, que sempre reabre. O toggle era só dos botões do menu (`togglePanel`).
+
+### O que mudou (em `StarterPlayerScripts.ClientMain`)
+- `SHORTCUT_PANELS[Enum.KeyCode.C] = "settings"`.
+- Esc é tratado **antes** da checagem de `gameProcessed`:
+  ```lua
+  if input.KeyCode == Enum.KeyCode.Escape then
+      shortcutClose()
+      return
+  end
+  ```
+  `shortcutClose()` só fecha se houver painel aberto (`panelOpenName`).
+- `GuiService.MenuOpened:Connect(shortcutClose)`: se o menu do Roblox abrir, o painel fecha junto. Esc sempre abre o menu do Roblox — isso é do motor e não dá para bloquear. O painel fecha nos dois casos.
+- Os atalhos de aba usam `togglePanel(panelId)`: a mesma tecla duas vezes fecha, e outra tecla troca de aba.
+- A aba **Configurações** agora mostra a linha `Teclado: E coleta - L loja - F fabrica - C config - Esc fecha` depois da linha do gamepad.
+
+### Verificação em Play (depois da correção)
+| Teste | Resultado |
+|---|---|
+| **C** uma vez | `Panel.Visible=true`, `Title=CONFIGURAÇÕES`, 6 filhos, com os textos de música, som, gráficos e a linha nova do teclado. |
+| **Esc** com painel aberto | `Panel.Visible=false`. O menu do Roblox abriu (`MenuIsOpen=true`) e fechou no Esc seguinte. |
+| **L** uma vez | `Title=LOJA`. |
+| **L** de novo | `Panel.Visible=false`. |
+| **L** e depois **F** | `Title=FÁBRICA`. Troca de aba sem fechar. |
+| **E** 5 vezes | `DADOS` foi de 498 para 682. Sem clique, o contador ficou parado (682 em 3 s). O atalho coleta. |
+| Output | Sem erro dos atalhos. Continua o aviso antigo `Infinite yield possible on Workspace.Lobby:WaitForChild("SpawnPoint")` (linha 2258), que não vem desta mudança. |
+
+### Arquivos
+- `StarterPlayer.StarterPlayerScripts.ClientMain`: bloco de atalhos no fim do arquivo (agora 26 linhas) e `renderSettings`.
+- Nada de servidor mudou. Nenhum id de asset foi tocado.
+
+## v66b — ganho das melhorias vem do servidor (versão salva 87)
+
+### Problema
+`estimateRates` no `ClientMain` repetia as 30 linhas do `EconomyService.computeRates`. Se a economia mudasse no servidor, o `paga em` da aba Fábrica ficaria errado e o jogador veria um número falso.
+
+### O que mudou
+- **Servidor** (`ServerScriptService.Services.EconomyService`):
+  - nova função `EconomyService.machineGains(data)`: para cada máquina de `MachineConfig.Machines`, clona `data` com a máquina no nível + 1, chama `computeRates` e guarda o delta em `{ data = …, tokens = …, click = … }`.
+  - o `snapshot` agora manda `machineGain = EconomyService.machineGains(data)`. Assim o delta já vem com `coresTotal`, `extraRobots`, passes, boost, pesquisa e bônus de fábrica aplicados.
+  - `MachineConfig` passou a ser exigido no topo do serviço.
+- **Cliente** (`StarterPlayerScripts.ClientMain`):
+  - `estimateRates` foi removida (55 linhas, contando o `paybackSeconds` antigo).
+  - `paybackSeconds(id, cost, currency)` agora só faz: pega `state.machineGain[id]`, escolhe `g.data` ou `g.tokens` conforme `cfg.Currency` e divide o custo pelo delta. Se não houver delta, retorna `nil` e a linha fica sem `paga em`.
+  - Corrigido de passagem o `and/or` do delta: com `currency == "data"` e delta 0, o `g.tokens` não entra mais no lugar.
+
+### Verificação em Play
+- Snapshot recebido no cliente tem `machineGain` com 5 máquinas de `FactoryOrder` e deltas: GPU Neural 5,1295 tokens/s, GPU Singularidade 12,8236, Braço Mecânico 4,9920 dados/s, Roteador 0,2565, Lago de Dados 0,0000 (sem delta, sem `paga em`).
+- Com o perfil atual (Modelo Chatbot) todas as máquinas da aba estão travadas por modelo, então o `paga em` não aparece. Para ver a linha, o teste usou por 1 minuto `unlocked` ignorado no cliente (só no Play, sem salvar): os textos saíram **13h 32m, 216h 36m, 26m 42s e 64h 59m**, exatamente os mesmos valores da cópia antiga e do cálculo do servidor. Depois o teste foi revertido.
+- Play com o código final: aba FÁBRICA normal, 35 rótulos, 5 linhas `Requer Modelo`, sem `paga em` (correto para perfil travado). Output sem erro. O aviso `Infinite yield possible … SpawnPoint` continua e não vem desta mudança.
+
+### Para o futuro
+Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga em` seguem sozinhos, porque o cliente não faz mais conta de economia.
