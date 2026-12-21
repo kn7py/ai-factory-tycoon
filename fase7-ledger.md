@@ -1,0 +1,17 @@
+# Fase 7 — Renascimento, offline e rankings: concluida
+- Criado: Shared.Config.RebirthConfig (requisito 100K tokens, formula floor(3*(total/100000)^0.6), loja com 5 melhorias); Services.RebirthService e LeaderboardService.
+- RebirthService: prompt no RebirthAltar, renascimento zera dados/tokens/maquinas/modelo, mantem gemas/conquistas/diarias/codigos/nucleos, explosao de luz, loja de nucleos (+25% clique, +25% esteira, +1 robo, tema dourado, modelo inicial Programador).
+- DataService: calculo de recompensa offline no load (ate 4h, 50%, 100% com VIP).
+- EconomyService: RequestClaimOffline, multiplicadores de nucleos, melhorias de renascimento, passes VIP/x2/auto-coleta e cache de tokens/s; snapshot com offline, passes e melhorias.
+- Boot: RebirthService e LeaderboardService registrados.
+- ClientMain: botoes RENASCER e RANKING, painel de renascimento com confirmacao em 2 etapas e loja, janela de recompensa offline, dica do primeiro renascimento, painel de ranking lendo os placares.
+- Teste em Play com temporarios (RequiredTokens=1; defaults lastSeen=1h atras e cache=10/s):
+  - Janela offline apareceu: "1h 0m / +18.0K tokens".
+  - 50 cliques + servidor; prompt do altar existia; RequestRebirth: nucleos 10, dados/tokens 0, modelo Chatbot, clique +40 (20 x 1.10^10).
+  - Compra click25: nucleos 5, clique +50; segunda compra recusada (sem mudanca).
+  - RequestClaimOffline: tokens 18.0K, janela some; segundo pedido sem mudanca.
+  - Missao diaria "Faça 1 renascimento" resgatada (+10 gemas, total 45).
+  - Placar local de teste: BoardTokens/BoardRebirths/BoardFactories com "1. maybekn7 - ..." (1 renascimento).
+  - Output: avisos esperados de DataStore desligado e 1 aviso de LeaderboardService usando placar local.
+- Temporarios restaurados; salvo (versao 20).
+- Paineis e animacao nao vistos visualmente.

@@ -1,0 +1,18 @@
+# Fase 8 — Loja opcional, evento de Natal e tutorial: concluida
+- Criado: Shared.Config.EventConfig (ActiveEvent = "natal"), Shared.Config.MonetizationConfig (IDs 0 = loja desligada), Services.ShopService, TutorialService e EventService (extra).
+- Evento de Natal: neve local no lobby (60 flocos no cliente), chapeu de Papai Noel nos robos (3 partes novas), IA do Papai Noel no Slot_8 por 10 moedas de evento (+50% tokens), moeda ganha a cada 25 cliques, rotulo de evento no HUD e botao EVENTO.
+- Loja: ProcessReceipt idempotente com registro em DataStore "Receipts_v1"; passes VIP, x2 Tokens e Auto-Coleta; pacotes de gemas; botao LOJA oculto quando nao ha IDs configurados.
+- Tutorial: 4 passos (clique, esteira, GPU, servidor), seta apontando para o alvo, botao Pular e RequestSkipTutorial; salvo em tutorialStep/tutorialDone. Dica de renascimento agora exige tutorialDone.
+- Configuracoes: painel com Musica, Efeitos sonoros e Graficos baixos; RequestSetSetting validado no servidor.
+- EconomyService: bonus de +50% tokens do modelo de evento; RequestSetSetting. MachineService: tema dourado nas maquinas.
+- Boot: remotes RequestBuyEventModel, RequestSkipTutorial, RequestSetSetting e registro dos 3 servicos.
+- Teste em Play com temporarios (EventConfig.ModelCost=1; modelos Artista..Robo = 1 token; robo Operario = 1 token; restaurados depois):
+  - Inicio: tutorial 1/4 visivel; neve = 60 flocos; botao LOJA oculto; botao EVENTO visivel; "Natal | Moedas: 0"; prompt do Slot_8 "IA do Papai Noel | Comprar: 1 moedas de evento".
+  - 25 cliques: tutorial foi ao passo 2; "Natal | Moedas: 1". Pular: tutorial sumiu.
+  - 55 cliques mais: 1.60K dados, 3 moedas. Compras: esteira, GPU, servidor; tokens 5; rate 3/s.
+  - Modelos ate Robo; robo comprado: 7 partes no robo (Body, Head, Eye, Pack, Hat, HatBrim, HatPom).
+  - IA do Papai Noel comprada: rate 12/s (2.5 x 3.3 x 1.5), moedas 2, rotulo "... | IA do Papai Noel: OK", prompt "Modelo desbloqueado (+50% tokens)", anel verde.
+  - RequestBuyGamePass("vip") sem ID e RequestSetSetting validos/invalidos: sem erros no Output.
+- Output: so avisos esperados de DataStore desligado e 1 aviso de placar local.
+- Temporarios restaurados; salvo (versao 22).
+- Paineis, neve, seta e loja oculta nao vistos visualmente (capturas nao disponiveis).

@@ -1,0 +1,11 @@
+## Fase 3 — Maquinas e compras: concluída
+- Criados: Shared.Config.MachineConfig; Services.MachineService (corrigido: esqueleto antigo estava colado no fim do arquivo e causava erro de sintaxe; removido).
+- Boot atualizado com MachineService.init/start.
+- Maquinas: mesa, esteira, gpuBasica, servidor (Dados); gpuAvancada (Tokens, requer Cientista), robo (Tokens, requer Robô).
+- Teste em Play (via remotes RequestClick/RequestBuy e HUD):
+  - 40 cliques -> 800 dados; compras: mesa (nv 2, clique +25), esteira (nv 1), gpuBasica (nv 1); toast "GPU Básica nível 1".
+  - +100 cliques e compra do servidor (nv 1): tokens/s ~3/s, tokens subindo, dados 1.67K.
+  - MachineService: visuais criados em plot.Machines (mesa Nv 2, esteira Nv 1, gpuBasica Nv 1, servidor Nv 1).
+  - Prompts: Slot_1 "Comprar - 114", Slot_2 "Comprar - 177", Slot_3 "Comprar - 488", Slot_4 "Comprar - 1.25K", Slot_5 "Bloqueado - Requer Modelo: Cientista", Slot_6 "Bloqueado - Requer Modelo: Robô".
+- Sem erros no Output (so aviso esperado de DataStore em memoria).
+- Lugar salvo.

@@ -1,0 +1,15 @@
+# Fase 6 — Missoes, conquistas, diaria e codigos: concluida
+- Criado: Shared.Config.QuestConfig (3 diarias, 6 historia, 17 conquistas, funcao progress); Services.QuestService, AchievementService, DailyService, CodeService.
+- DataService: defaults v2 com stats, dailyProgress, quests estruturadas, boostUntil, passes, rebirthUpgrades, eventCoins, eventModel, pendingOffline, tutorialStep.
+- GameConfig: BoostMultiplier 2, QuestBonusSeconds 600, CodeBoostSeconds 300, DailyResetSeconds, DailyRewards (7 dias), intervalos de ranking.
+- Util: today, ensureDailyProgress, ensureDailyQuests.
+- EconomyService: estatisticas, multiplicador de bonus x2, snapshot ampliado. MachineService: conta niveis comprados.
+- ClientMain: chips GEMAS e NUCLEOS, fila de notificacoes, menu lateral e paineis de Missoes, Diaria, Conquistas e Codigos.
+- Teste em Play:
+  - 40 cliques: 800 dados; conquista Primeiro Clique (+5 gemas).
+  - Missao diaria "Colete 500 dados" resgatada (+5 gemas, bonus 10 min); repeticao recusada. "Primeiro Chatbot" resgatada (+5). "10 mil tokens" recusada.
+  - Codigos: IA2026 (+500 gemas) uma vez; FABRICA (bonus 5 min); ROBO (+1 robo; 4 partes no plot; conquista Primeiro Robo +15 e Codigo Secreto +10).
+  - Diaria dia 1 (+5 gemas); repeticao recusada.
+  - Total de gemas conferido: 545. Depois 50 cliques + servidor: conquista Fabrica Ligada (+10 -> 555) e rate 5/s (2.5 x 1.05 x 2 do bonus), confirmando o x2.
+  - Output sem erros.
+- Salvo (versao 18). Paineis nao foram vistos visualmente (capturas grandes demais); instancias Btn_* e Panel conferidas via script.

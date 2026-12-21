@@ -1,0 +1,12 @@
+## Fase 5 — Robôs e visual da esteira: concluída
+- Criado: Services.RobotService (remove esqueleto antigo antes; cria robos com Body, Head, Eye, Pack; anda em retangulo de 4 waypoints com Heartbeat compartilhado; maximo 12 por plot; limpa ao liberar plot).
+- Boot atualizado com RobotService.init/start.
+- ClientMain atualizado: 10 cubos locais em ConveyorVisual (pool), movem a 6 studs/s, aparecem so quando a esteira nivel >= 1.
+- Teste em Play (custos temporarios: modelos Artista/Programador/Cientista/Robo = 1 token; robo Operario = 1 token; revertidos depois):
+  - Comprou servidor, 4 modelos ate "Robô" (HUD Modelo=Robô), comprou Robô Operário (toast "Robô Operário nível 1").
+  - plot.Robots com 4 partes (1 robo); posicao do Body mudou 3.33 studs em 0.5s.
+  - plot.ConveyorVisual com 10 cubos; apos comprar esteira, Transparency=0 e Cube_1 moveu ~2.4 studs em 0.4s.
+  - Sem erros no Output.
+- Custos reais restaurados: Artista 1500, Programador 12000, Cientista 90000, Robô 700000; Robô Operário CostBase 50000.
+- Lugar salvo (versao 14).
+- Proximas fases do prompt: 6 (missoes, conquistas, diaria, codigos), 7 (renascimento, offline, rankings), 8 (loja opcional, evento de Natal, tutorial), 9 (polimento), 10 (teste completo), 11 (entrega).
