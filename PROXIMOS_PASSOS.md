@@ -1,0 +1,29 @@
+# AI Factory Tycoon — Próximos passos (handoff pós-v62)
+
+Estado: **versão salva 62** (TeamCreate, Saved), **não publicado**, nenhum Robux gasto. Testes da v62 em Play com Output limpo (ver `fase9-ledger.md`, seção "Pistas, robôs em circuito, visuais de nível e VIP/Robux", e `RELATORIO_FINAL.md`, seção 6).
+Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.md`, `agente1-mecanicas-fabrica-ia.md`, `agente2-visual-dentro-do-pc.md`, `capturas/`.
+
+## O que mudou na v62 (preservar)
+- **Pistas:** `PlotDetails.RobotTrack` (16 segmentos + 4 setas) nos 16 plots e no `PlotTemplate`; `Lobby.LobbyDetail.GuideArrows` (18 setas nas pontes/passarelas).
+- **Robôs (`RobotService`, 248 linhas):** circuito fechado Catmull-Rom de 96 pontos em volta do núcleo (`TRACK_LOCAL`, 184,8 studs, `plot:GetPivot():PointToWorldSpace`), 9–12 studs/s, balanço leve; `want = clamp(robo + vip, 0, max) + extraRobots`.
+- **Visuais de nível (`MachineService.applyLevelLook`):** `LevelFx` com 10 pips, cor por tier (5/10/15/20), Aura em 5, aletas em 10, antena em 15, Halo em 20; `ModelService` com `ModelAura` (Pulse, cresce 5% por nível do modelo).
+- **VIP/Robux:** `MonetizationConfig` (passes `vip`, `x2Tokens`, `autoCollect`, `x2Data` + 3 modelos; produtos `gems100/500/1200`, `pacoteInicio`, `boost1h`; todos `ProductId = 0`), `EconomyService` (x2Data ×2, vip ×1,25 em clique e dados/s, +1 robô, `extraRobots`), `DataService` (defaults `x2Data`, `extraRobots`), `ShopService` (pagamento genérico com reversão), `ClientMain.renderShop` (seção VIP, PASSES, PACOTES E BOOSTS).
+- **Não mexer:** nomes/posições de `Plots/Plot_1..16`, `Lobby`, `Ground` (1400×4×860 em (0,−4,10)), `PlotTemplate`; atributos `Pulse` antigos; `Background` (as torres podem ser re-tematizadas). Regras do projeto: pt-BR, sem plugins, não publicar, não gastar Robux, `save_place` ao fim de cada etapa, testar em Play com Output limpo.
+
+## Próximos passos, do mais útil ao menos útil
+
+1. **Publicar o lugar e configurar os IDs reais em `MonetizationConfig`.** Por quê: hoje o jogo existe só no Studio e todos os itens estão com `ProductId = 0` ("Indisponível"); sem IDs não há receita nem VIP/Robux funcionando para os jogadores. Criar os Game Passes (vip, x2Tokens, autoCollect, x2Data, modeloNeural, modeloQuantum, modeloSingularidade) e os Developer Products (gems100/500/1200, pacoteInicio, boost1h) no painel do Roblox, colar os IDs e publicar o lugar (o DataStore é o mesmo `PlayerData_v1`/`Receipts_v1`).
+2. **Onboarding e curva inicial (primeiros 10 minutos).** Por quê: retenção D1 é o que decide um tycoon; revisar tutorial, custo do 1º robô/1ª GPU e o momento da 1ª compra, usando o `[Analytics]` que já existe em Studio (first_purchase, first_server, first_rebirth). Meta: o jogador chegar a 1 robô e 1 GPU e entender a Loja sem ajuda.
+3. **Conteúdo de médio/longo prazo.** Por quê: o perfil de teste já está com mesa 25 e esteira 18; falta progressão depois do nível 25: mais marcos de fábrica, nós de pesquisa além dos 9, prestígio/renascimento com recompensas visíveis e metas (conquistas encadeadas). Sem isso o jogador esgota o conteúdo em poucos dias.
+4. **Eventos e live ops.** Por quê: traz o jogador de volta. O evento de Natal já existe (`EventConfig.ActiveEvent = "natal"`); criar calendário de eventos curtos, códigos rotativos e missões semanais (reaproveitar `QuestConfig`/`Codes`).
+5. **Desempenho no celular (Device Simulator) e custo dos robôs.** Por quê: a medição ficou em 45–51 FPS no desktop (pendência 6) e os robôs agora são movidos por `CFrame` no Heartbeat do servidor (35 peças × até 12 robôs × 16 plots). Medir no iPhone 13, revisar o loop do `ClientMain`, limitar atualização de robôs por distância e considerar mover os robôs no cliente com um tick do servidor.
+6. **Rede e escala dos robôs.** Por quê: com 16 jogadores e 12 robôs cada, replicar ~35 peças por robô a 60 Hz pesa; agrupar as partes do robô num `Model` com `PivotTo` (ou `BulkMoveTo`) por robô e/ou atualizar a 20–30 Hz já reduz o custo.
+7. **Som dinâmico.** Por quê: som aumenta muito a sensação de qualidade; música por área (lobby/plot), ambiente de ventoinhas do gabinete, cliques e compras com variação, tudo em grupos já existentes (`SoundService`), respeitando `settings.sfx/music`.
+8. **Social.** Por quê: ranking já existe; ranking de amigos/filtros, visitar o plot de outro jogador (sem editar) e presentes simples aumentam a retenção social.
+9. **Polimento de UI/HUD.** Por quê: revisar o retrato no celular, os textos fixos que ainda estão no `ClientMain` (mover para `Strings`) e ícones dos novos passes; conferir contraste da Loja com a seção VIP.
+10. **Qualidade e manutenção.** Por quê: testes sintéticos como os da v62 (perfil falso + `receiptStoreOverride`) podem virar um módulo de auto-teste; dividir o `Boot`/serviços grandes e manter este handoff atualizado a cada versão.
+
+## Observações da v62
+- As pistas e os visuais de nível foram conferidos pelos dados no Play, mas **sem captura visual** (a câmera Scriptable é revertida pelo jogo e o `VirtualInputManager` é bloqueado); vale uma captura real com o personagem no plot.
+- `extraRobots` é campo novo do perfil (default 0); perfis antigos continuam válidos (merge).
+- `ShopService.processReceipt` foi testado com perfil sintético e `fakeStore`; o DataStore real não foi tocado.
