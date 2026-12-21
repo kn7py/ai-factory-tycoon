@@ -186,3 +186,29 @@ Depois da Parte 2, foram listados próximos passos (com o porquê), revisados (i
 - **Capturas:** `capturas/v63_a_hud_nova.jpg` (HUD nova com a página de códigos aberta) e `capturas/v63_b_pagina_codigos.jpg` (zoom da página).
 - **Versão:** `save_place` 72 (status Saved, TeamCreate; notas truncadas).
 - **Ajuste v63b (versão 74) — rail com ícones coloridos:** `MENU_ICONS` virou `MENU_STYLE` (glifo + cor por item) e `menuButton` desenha um selo circular de 26 px na cor do item (`Badge`, raio 1,0, `UIStroke` na mesma cor), o glifo dentro do selo (máx. 14 px), a legenda na cor do item (máx. 9 px) e uma barra de 2 px na base. `refreshMenuActive` usa a cor de cada item: o botão aberto ganha fundo na cor (transparência 0,78), contorno forte e legenda branca. Paleta: MISSÕES lima, DIÁRIA ciano, FÁBRICA dourado, PESQUISA roxo, RENASCER laranja, CONQUISTAS rosa, RANKING azul, CÓDIGOS verde-menta, LOJA amarelo, EVENTO vermelho, CONFIG cinza-azulado. Testado em Play (Output limpo: `[Boot]`, `[Analytics]`, `[Client] HUD pronto`). Capturas: `capturas/v63_c_tela_carregamento.jpg` (tela de carregamento, segura por 9 s só na captura com o atributo `HoldSeconds`, removido depois), `capturas/v63_d_rail_icones.jpg` (rail novo) e `capturas/v63_a_hud_nova.jpg` (HUD inteira atualizada). `save_place` 74 (Saved, TeamCreate).
+
+## v64 — medição de FPS, pistas iguais, aba VIP, nova cara das abas (versão salva 78)
+
+### Desempenho (Play, janela do Studio em primeiro plano)
+- Lobby no início da sessão: **48,9 FPS** (294 amostras, 6 s).
+- No Plot_1 com tudo: **55,3 FPS**. Sem as 884 peças de décor: **56,2 FPS**. Ou seja, o décor custa **~1 FPS**.
+- Teste de stress com 12 robôs sintéticos (12 × 40 peças ancoradas animadas no servidor): **32,6 FPS com os robôs** e **33,3 FPS depois de removê-los** (mesma sessão, na ordem inversa), diferença **~0,7 FPS**.
+- Aviso: o Studio limita o desenho quando a janela não está em primeiro plano. Medições feitas em segundo plano deram 4–15 FPS e não valem. Repetir sempre com a janela na frente.
+- Correção simples aplicada mesmo assim em `RobotService`: animação de **30 Hz → 20 Hz** e `plotHasViewer` de **230·S → 120·S** studs. Os robôs não foram medidos dentro de uma fábrica real (o perfil de teste não tem robôs).
+
+### O que mudou
+- **Pistas:** `PlotDetails.RobotTrack` é agora gerada a partir do mesmo circuito `TRACK_LOCAL` do `RobotService` (48 segmentos + 4 setas por plot, nos 16 plots). Antes a pista pintada e o caminho real eram diferentes.
+- **Aba VIP:** novo item `vip` no rail (`MENU_STYLE.vip`) e `renderVip()` com banner, vantagens e os itens VIP (`vip`, `sprint`, `saltoTurbo`). A seção VIP saiu da Loja; a Loja mostra só passes normais, modelos e pacotes.
+- **Aba RANKING removida** do rail e do `panelDefs` (o placar do lobby continua).
+- **Quadro verde:** era o `SelectionImageObject` — uma moldura quadrada `COLORS.lime` com 3 px, usada em todos os botões. `openPanel` seleciona o primeiro botão, por isso aparecia em todas as abas. Agora tem `UICorner` 12 e cor ciano.
+- **Nova cara das abas:** `panelAccent` (faixa de 4 px no topo) + borda e faixa na cor de cada aba + animação de escala na abertura (`panelTargetScale`).
+- **Mais animações nos robôs:** juntas do torso (`body`), aceno com o braço direito, giro/inclinação do torso, cabeça olhando e pulinho no aceno.
+- **Rótulos menores com distância:** `ClientMain` reduz o `BillboardGui` `Label`/`NameTag` por distância (fator 1 → 0,4 entre 45 e 265 studs). Medido: rótulo a 478 studs ficou em 76×22; o do Diretor a 48 studs ficou igual.
+- **Upgrades:** `FactoryConfig.MaxLevel` 30 → 40, títulos 35 "Rede Neural" e 40 "Superinteligência", marcos 35 e 40; `MachineConfig.MaxLevelBase` 25 → 30.
+
+### Segurança
+Varredura de padrões perigosos em todos os scripts (loadstring, HttpGet, setfenv, require por id, InsertService, URLs): **nenhum**. Os únicos `GetAsync`/`Prompt*` são o DataStore por `player.UserId` e a compra de passes/produtos no `ShopService`. O quadro verde não era falha de segurança: era estilo do selo de seleção.
+
+### Pendências
+- Imagens dos modelos: só o **Modelo Neural** foi gerado (`capturas/modelos/modelo_neural.jpg`). O gerador recusou Quantum e Singularidade por estar ocupado. Falta subir as imagens como asset e ligar no cartão da loja.
+- Capturas: `capturas/v64_aba_vip.jpg`. Falta uma captura boa da pista nova e dos robôs a animar.

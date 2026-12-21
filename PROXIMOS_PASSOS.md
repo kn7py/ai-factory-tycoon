@@ -42,3 +42,13 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - As pistas e os visuais de nível foram conferidos pelos dados no Play, mas **sem captura visual** (a câmera Scriptable é revertida pelo jogo e o `VirtualInputManager` é bloqueado); vale uma captura real com o personagem no plot.
 - `extraRobots` é campo novo do perfil (default 0); perfis antigos continuam válidos (merge).
 - `ShopService.processReceipt` foi testado com perfil sintético e `fakeStore`; o DataStore real não foi tocado.
+
+## Ajuste v64 (versão 78)
+- **Medir FPS só com a janela do Studio em primeiro plano.** Em segundo plano o Studio desenha a 4–15 FPS e o número não vale.
+- **Números da v64:** lobby 48,9 FPS; Plot_1 55,3 FPS com décor e 56,2 sem décor; com 12 robôs sintéticos 32,6 e 33,3 sem eles. A correção aplicada foi 20 Hz + 120 studs no `RobotService`.
+- **Pista única:** a pista pintada vem do mesmo `TRACK_LOCAL` do `RobotService`. Se mudar o circuito, rode de novo o script de pista (está descrito no `fase9-ledger.md`, seção v64).
+- **Aba VIP fora da loja:** `MENU_STYLE.vip`, `panelDefs.vip`, `renderVip`. A Loja não mostra mais a seção VIP.
+- **Aba RANKING removida.** O `LeaderboardService` e os placares do lobby continuam.
+- **Quadro verde:** era o `SelectionImageObject` (moldura quadrada lime). Não mexa na cor/tamanho dele sem testar teclado e controle.
+- **Rótulos por distância:** o loop lê `BillboardGui` com nome `Label` ou `NameTag`. Se criar um rótulo com outro nome, ele não encolhe.
+- **Imagens dos modelos:** só `capturas/modelos/modelo_neural.jpg` existe. Gerar Quantum e Singularidade, subir como asset e ligar no cartão.
