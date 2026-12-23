@@ -1,6 +1,6 @@
 # AI Factory Tycoon — Próximos passos (handoff pós-v62)
 
-Estado: **versão salva 62** (TeamCreate, Saved), **não publicado**, nenhum Robux gasto. Testes da v62 em Play com Output limpo (ver `fase9-ledger.md`, seção "Pistas, robôs em circuito, visuais de nível e VIP/Robux", e `RELATORIO_FINAL.md`, seção 6).
+Estado: **versão salva 155** (TeamCreate, Saved), **não publicado** (TeamCreate, Saved), **não publicado**, nenhum Robux gasto. Testes da v62 em Play com Output limpo (ver `fase9-ledger.md`, seção "Pistas, robôs em circuito, visuais de nível e VIP/Robux", e `RELATORIO_FINAL.md`, seção 6).
 Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.md`, `agente1-mecanicas-fabrica-ia.md`, `agente2-visual-dentro-do-pc.md`, `capturas/`.
 
 ## Ajuste v63b (versão 74)
@@ -60,3 +60,24 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **Imagens dos modelos:** `capturas/modelos/modelo_neural.jpg`, `modelo_quantum.jpg` e `modelo_singularidade.jpg` já estão no repositório. O cartão já tem imagem: suba cada JPG no Creator Hub (Asset Manager), copie o número do `rbxassetid://` e cole na tabela `MODEL_IMAGES` do `ClientMain` (procure por `MODEL_IMAGES`, logo acima de `renderPassRow`). Só o número, sem prefixo.
 - **Robôs e pista conferidos em Play** com 3 robôs de perfil sintético (modos `work`/`wave`/`walk`, sobre a pista nova). Captura em `capturas/v64_robos_plot.jpg`. Parar o Play descarta os robôs de teste; nada foi gravado no DataStore.
 - **Nada voando:** varredura da v64 não achou peça solta nem objeto de teste esquecido.
+
+## Observações da v84 (versão 155)
+
+- **Correções de código dos robôs (cleanup v83):**
+  - `MachineConfig.robotCount` agora trava o total em 7 (cap explícito com `math.min`).
+  - Emote "cheer" mapeado para "wave" (evita robô travado em carry).
+  - Removido código morto do modo "emote" em `RobotService` (ramos em `updateEntry` e lift/sway) e em `RobotModel` (`scanning = mode == "scan" or mode == "emote"`).
+  - `entry.emote` é limpo nas transições (wave→idle, scan→walk, não-emote) para evitar poses stale.
+- **Detalhes visuais dos robôs:** painéis laterais neon no torso (SidePanelL/R) adicionados em `RobotModel.build`; antena já existente (não-Natal).
+- **Poses distintas por emote:** `RobotModel.jointAngles` agora lê `entry.emote` e aplica poses próprias para dance, cheer, sixseven, salute e point (além da pose base de wave/scan).
+- **Versão do modelo:** `RobotModel.Version` bumpada para "v81" (força rebuild com painéis).
+- **Playtest:** ~27s sem erros no console; save versão 155.
+- **Pendências restantes:** paleta para daltônicos; animação de robôs em reduced motion; validação não-VIP da compra do andar/máquinas.
+
+## Observações da v85 (versão 160)
+
+- **Revisão/simplificação (fresh eyes):**
+  - `RobotService.syncRobots` passou a usar `MachineConfig.robotCount` e `MachineConfig.upperRobotCount` como fonte única (removido cap/raw/vip duplicado e o slot de pesquisa que nunca somava por causa do teto de 7).
+  - Emotes usam modo dedicado "emote" com poses próprias (sem mapeamento para wave/scan/carry).
+  - DataStore, sombras mobile e colisão do mezanino revisados: sem mudanças estruturais (já enxutos).
+- **Playtest:** ~20s sem erros; save versão 160.
