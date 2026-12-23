@@ -81,3 +81,18 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
   - Emotes usam modo dedicado "emote" com poses próprias (sem mapeamento para wave/scan/carry).
   - DataStore, sombras mobile e colisão do mezanino revisados: sem mudanças estruturais (já enxutos).
 - **Playtest:** ~20s sem erros; save versão 160.
+
+## Atualização 2026-12-23 (versão salva 192)
+- Diálogo do diretor renomeado para Professor Orion (mentor entusiasmado/exigente), 5 falas, botões Próximo/Pular, guard `directorOpen`; VIP pula (introDone=true).
+- Push Bomb virou projétil (esfera, detona em impacto ou fusível 2,5s, raio 18 força 60, respeita escudo) com VFX via `ItemEffect`.
+- Offline reward virou modal centralizado com backdrop escuro; dispensável por claim ou toque fora.
+- 5 itens PvP/utility (pushBomb, freezePulse, pushShield, speedSurge, dataMagnet) com VFX client-side; timers em atributos do Humanoid; data magnet = 2x dados no clique.
+- Mezanino: placa "MEZANINO" elevada para Y+12,0; 4 máquinas ReqFloor/NoPad; limite de 7 robôs operários.
+- Acessibilidade: setting `reducedMotion` (default false) em DataService, toggle em Configurações, aplicado no toast e EnvironmentMain.
+- DataStore: retry 3x com backoff, validação antes de salvar, session lock preservado.
+- Emotes: 35% das conclusões disparam emote (wave, dance, salute, cheer, point, sixseven) em modo dedicado "emote".
+- `syncRobots` usa `MachineConfig.robotCount` + `upperRobotCount` como fonte única; teto 7.
+- `VipAbsoluto.isActive` só ativa para o dono em Studio, não grava no DataStore.
+- `RobotModel.Version="v83"`, `Scale=0.86`; robôs do andar em `FLOOR_VISUAL_SCALE=0.72`.
+- Perfil real intacto: tokens 310135.9256, gems 223, modelLevel 1, factoryXp 38480.02, factoryFloor=0.
+- Testes: buyFloor retorna true em perfil não-VIP com prereqs; 4 máquinas compráveis; sem erros de script.

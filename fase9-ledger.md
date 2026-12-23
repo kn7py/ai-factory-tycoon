@@ -496,3 +496,11 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 - **ClientMain:** seção "1º ANDAR — MEZANINO" (status/descrição/botão Construir), cartões com bloqueio por andar, telemetria com 4 linhas novas, próximo desbloqueio considera o andar.
 - **Testes:** compilação OK nos 12 scripts. Play como dono: `Plot_12.UpperFloor` 335 partes + StairRamp; máquinas 119/124/99/109 partes, largura ~8,8–9,0 sem sobreposição; 13 robôs (6 andar, 7 térreo), 6 feixes ativos, braço em movimento (8,6 studs/1,2 s); FPS ~45,6 no Studio; escada: `Humanoid:MoveTo` chegou ao deck em Y=15,20 (pés 12,2), Z local -31,86; painel FÁBRICA por clique real exibiu telemetria nova ("1º Andar: ATIVO • +15% tokens/s • 4/4 máquinas • 6 robôs no mezanino", Oficina +4 robôs/+60%/+200%, Reator +800%, Doca +600%/+300%, Antena +250%/+450%), seção e cartões das 4 máquinas. DataStore real intacto (tokens 310135.9256, gems 223, modelLevel 1, factoryXp 38480.02, coresTotal 6, mesa 1/esteira 4/gpuBasica 3/servidor 4, introDone=false, ◉, sem trava, sem factoryFloor/oficinaRobos). Captura: `capturas/v79_mezanino_play.png`.
 - **Não testado:** clique de compra do andar/máquinas em perfil não-VIP (lógica revisada + compilação) e visual sem `goldTheme`; FPS em aparelho físico. **Versão:** `save_place` 131 (TeamCreate). Não publicado; Robux não gastos.
+
+## Atualização 2026-12-23 (versão salva 192)
+- Diálogo do diretor: Professor Orion (5 falas, Próximo/Pular, guard `directorOpen`).
+- Push Bomb projétil com VFX via `ItemEffect`; Offline reward modal com backdrop; 5 itens PvP/utility com VFX.
+- Mezanino placa Y+12,0; limite 7 robôs; `VipAbsoluto.isActive` só dono em Studio.
+- Acessibilidade `reducedMotion`; DataStore retry 3x + validação + session lock.
+- Emotes 35% em modo dedicado "emote"; `syncRobots` fonte única; teto 7.
+- Perfil real intacto; buyFloor true em não-VIP; 4 máquinas compráveis; sem erros.

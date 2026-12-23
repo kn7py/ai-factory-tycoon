@@ -451,3 +451,18 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 - **DataStore real conferido após os testes e ao parar o Play:** `introDone=false`, `labName="Seu Lab de IA"`, `labLogo="◉"`, `labColor=6`, sem trava, `tokens=310135.9256`, `gems=223`, `modelLevel=1`, `factoryXp=38480.02`, `coresTotal=6`, mesa=1/esteira=4/gpuBasica=3/servidor=4; `factoryFloor` e `oficinaRobos` ausentes (nada novo gravado). Captura: `capturas/v79_mezanino_play.png`.
 - **Limitações:** a compra do andar e das 4 máquinas em perfil não-VIP foi validada por leitura de código e compilação, mas não clicada em Play não-VIP (o dono em Studio entra com VIP ABSOLUTO e o andar já vem construído); o visual sem o tema dourado do VIP não foi visto em Play (o perfil VIP usa `goldTheme`). O FPS de 45,6 foi medido no Studio em desktop, não em aparelho físico.
 - **Versão:** `save_place` **131** (TeamCreate). Não publicado; Robux não gastos.
+
+## Atualização 2026-12-23 (versão salva 192)
+- Diálogo do diretor: Professor Orion, 5 falas, botões Próximo/Pular, guard `directorOpen`; VIP pula (introDone=true).
+- Push Bomb virou projétil (esfera, detona em impacto ou fusível 2,5s, raio 18 força 60, respeita escudo) com VFX via `ItemEffect`.
+- Offline reward: modal centralizado com backdrop escuro; dispensável por claim ou toque fora.
+- 5 itens PvP/utility com VFX client-side; timers em atributos do Humanoid; data magnet = 2x dados no clique.
+- Mezanino: placa "MEZANINO" em Y+12,0; 4 máquinas ReqFloor/NoPad; limite de 7 robôs.
+- Acessibilidade: `reducedMotion` (default false) em DataService, toggle em Configurações, toast sem shake, EnvironmentMain.
+- DataStore: retry 3x com backoff, validação antes de salvar, session lock preservado.
+- Emotes: 35% das conclusões disparam emote (wave, dance, salute, cheer, point, sixseven) em modo dedicado "emote".
+- `syncRobots` usa `MachineConfig.robotCount` + `upperRobotCount`; teto 7.
+- `VipAbsoluto.isActive` só ativa para o dono em Studio, não grava no DataStore.
+- `RobotModel.Version="v83"`, `Scale=0.86`; robôs do andar em `FLOOR_VISUAL_SCALE=0.72`.
+- Perfil real intacto: tokens 310135.9256, gems 223, modelLevel 1, factoryXp 38480.02, factoryFloor=0.
+- Testes: buyFloor true em perfil não-VIP com prereqs; 4 máquinas compráveis; sem erros de script.
