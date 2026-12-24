@@ -504,3 +504,10 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 - Acessibilidade `reducedMotion`; DataStore retry 3x + validação + session lock.
 - Emotes 35% em modo dedicado "emote"; `syncRobots` fonte única; teto 7.
 - Perfil real intacto; buyFloor true em não-VIP; 4 máquinas compráveis; sem erros.
+
+## Atualizacao 2026-12-24 (versao salva 198)
+- **MachineVisuals v90:** `DeckGlow` a top+0,22*S (DataLake 0,21; Reactor 0,23; robo 0,15), `servidor.Vent` deslocado para tras do `Accent` (z=0,06*S+D*0,2, comprimento D*0,4), `reatorVertical.CapGlow` em D*0,22−0,26*S, `PadNeon` em bot−0,075*S, `DetailVent` atras do `Accent`, `apply(..., visualScale)` com `S = (S or 1) * (visualScale or 1)`.
+- **Antena/Reator/Oficina/Doca:** `addElectrons` (ParticleEmitter com `VelocityInheritance`), `DishMount`/`OrbitHolo`/`VerticalOrbit`/`CoilPulse`/`ExhaustPulse`/`BuildHoloRing`/`DockHolo` com GlowPulse, bracos de solda e cabeca da oficina em FXAnimated (Swing), garras da doca em Swing, `TeleSway` da antena.
+- **MachineFx:** suporta Spin2, Swing e GlowPulse.
+- **MachineService:** `applyLevelLook(..., visualScale)` e `vs = FLOOR_SPOTS[id] and FLOOR_VISUAL_SCALE or 1` nas duas chamadas de `updateMachineVisual`.
+- **Testes:** loadstring OK; Play 25 maquinas v90; console limpo; gaps 0,04–0,15; PE 8/11/5/7 nas 4 do andar; video sem serrilhado. Save 198.

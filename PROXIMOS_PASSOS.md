@@ -96,3 +96,16 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - `RobotModel.Version="v83"`, `Scale=0.86`; robôs do andar em `FLOOR_VISUAL_SCALE=0.72`.
 - Perfil real intacto: tokens 310135.9256, gems 223, modelLevel 1, factoryXp 38480.02, factoryFloor=0.
 - Testes: buyFloor retorna true em perfil não-VIP com prereqs; 4 máquinas compráveis; sem erros de script.
+
+## Atualizacao 2026-12-24 (versao salva 198): z-fighting, animacoes e eletrons
+
+- **Causas do serrilhado azul/amarelo (imagem do utilizador):**
+  - `servidor`: os 4 `Vent` (metal) ficavam no mesmo x do `Accent` (neon) com faces a 0,005*S -> z-fighting; agora o `Vent` tem D*0,4 de comprimento e comeca em z = 0,06*S (atras do Accent).
+  - `DeckGlow` de todas as maquinas estava a top+0,15*S (0,005*S acima do topo do `Deck`) -> agora top+0,22*S (0,21 DataLake, 0,23 Reactor de Fusao; 0,15 no `robo`, que tem tampa propria); folga medida 0,04-0,15 studs.
+  - `reatorVertical`: `CapGlow` estava no plano exato da face do `CapTower` (d=0) -> recuado para D*0,22-0,26*S.
+  - `PadNeon` passou para baixo da `Base` (bot-0,075*S); pipes verticais, aletas atras do `Accent`, `DetailPipe` e `DetailVent` sem invadir o corpo.
+  - `buildAntenaOrbital`/`buildReatorVertical`/`buildOficinaRobos`/`buildDocaRobos`: camadas do prato, elos, garras e aneis com folga (sem pecas coplanares).
+- **Bug de escala do mezanino:** `createFactoryMachine` faz `ScaleTo(0,72)` antes de `MachineVisuals.apply`; `apply` e `applyLevelLook` passaram a receber `visualScale` (0,72 nas 4 do andar).
+- **Animacoes (`MachineFx` v88):** novos atributos `Spin2Speed/Axis`, `SwingAmp/Speed/Axis/Phase`, `GlowPulseAmp/Speed/Phase` (pulsa transparencia das pecas Neon); `axisCFrame` passa a tratar X e Z.
+- **Eletrons:** `addElectrons` (ParticleEmitter com `VelocityInheritance`, direcao, aceleracao, spread) no mastro/prato/telemetria/orbita da antena, plasma/bobinas/exaustao/torres do reator, arco/garra/orbe da doca, bracos de solda/cabeca/nucleo/holo da oficina e `DetailBeacon` de todas as maquinas.
+- **Versao:** `MachineVisuals.Version = "v90"` (reconstroi tudo). Testes em Play (VIP ABSOLUTO): 25 maquinas v90, 0 erros no Output, gaps 0,04-0,15, `ParticleEmitter` por maquina (oficina 8, reator 11, doca 5, antena 7). Save versao 198.
