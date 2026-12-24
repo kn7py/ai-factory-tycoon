@@ -600,3 +600,8 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 
 - **Novo `Workspace.Lobby.LobbyDetail.MapDetail.PcbDetail`:** 10 subpastas (Traces, Vias, Leds, Capacitors, Resistors, Chips, Hardware, Silkscreen, Labels, SMD) com 392 partes, no mesmo estilo visual do `Workspace.MapDecor` (cobre, neon, chips QFP, capacitores, resistores, indutores, cristais, coin cell, headers, parafusos, silkscreen, labels SurfaceGui, SMD). Bounds x[-87,5..90], y[-2,9..19], z[-75..75], dentro do MapDetail.
 - **Propriedades:** todas as partes `Anchored=true, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false` (sem colisao, sem bloquear jogadores). Save **227** (TeamCreate).
+
+## v109 — Luzes suaves no MapDecor (versao 228)
+
+- **MapDecor:** adicionados 64 `PointLight` (Brightness 0,3-0,6, Range 6-10, Shadows=false) aos 24 LEDs (Brightness 0,6, Range 10), 4 trilhas neon (Brightness 0,4, Range 8) e 36 vias (Brightness 0,3, Range 6). Cor do PointLight = cor da parte. Sem alteracao de geometria.
+- **Verificacao (Edit):** 64 PointLights; Output limpo. Save **228** (TeamCreate).
