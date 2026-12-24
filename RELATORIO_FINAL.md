@@ -585,3 +585,8 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 
 - **FactoryFloorBuilder (v110):** removidas as 10 faixas `SideStairStripe` (3 na rampa + 2 no passadico por lado) que eram decorativas; mantido o patamar `SideStairMark` (2 por mezanino). Rampa, bridge e escada central intocados. parts=337 (era 347).
 - **Verificacao (Play como dono, VIP ABSOLUTO):** DesignVersion v110; `StairRamp=true`, `RailBarrier=true`; Output limpo; DataStore real inalterado.
+
+## Atualizacao 2026-12-24 (versao salva 227): detalhe PCB no interior do lobby (MapDetail/PcbDetail)
+
+- **Novo `Workspace.Lobby.LobbyDetail.MapDetail.PcbDetail`:** 10 subpastas (Traces, Vias, Leds, Capacitors, Resistors, Chips, Hardware, Silkscreen, Labels, SMD) com 392 partes, no mesmo estilo visual do `Workspace.MapDecor` (cobre, neon, chips QFP, capacitores, resistores, indutores, cristais, coin cell, headers, parafusos, silkscreen, labels SurfaceGui, SMD). Bounds x[-87,5..90], y[-2,9..19], z[-75..75], dentro do MapDetail.
+- **Propriedades:** todas as partes `Anchored=true, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false` (sem colisao, sem bloquear jogadores). Save **227** (TeamCreate).
