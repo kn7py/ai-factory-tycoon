@@ -581,4 +581,7 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 
 - **Play como dono (Plot_4, MoveTo, Humanoid 16/s):** start (2, 3.24, -37,6) → out (2,00; 3,00; -53,04) walkway [abertura da fachada x -8..+8; DockPost em -6/0/+6; passou em x=2] → cornerW (-48,20; 3,00; -53,98) → bordaW (-49,30; 2,00; -44,78) Slate → rampBase (-49,14; 2,40; -29,51) → rampTop (-48,85; 14,99; -12,63) → bridgeGap (-19,63; 15,20; -28,32) → mezz (-10,75; 15,20; -35,40) Metal.
 - **Raycasts do deck:** Deck 12,20 em x ±19 / z -44..-28; RailBarrier 17,00 em z=-46; StairRamp central em z=-26 (11,50) / -24 (10,34); SideStairRamp oeste x=-48,8 z -28..-12 (0,47→12,20); rampa leste z 12..30.
-- **Resultado:** nenhum bloqueio, nenhuma queda; sem correcoes. Output limpo; DataStore real inalterado (lastSeen 1798052503). Sem save.
+## v105 — Rampa lateral refeita (versao 220)
+
+- **FactoryFloorBuilder (v107):** `SIDE_BASE_Y`  -1,0 → 0,0 (base no chao); rampa refletida (`CFrame.Angles(-sgn * sideAngle, ...)` e offsets `+0.3*sideCos`/`+sgn*0.3*sideSin`); sza/szb trocados (base z=∓12, topo z=∓30); espessura 0,6 → 2,0. `Version` "v107".
+- **Testes (Play como dono, VIP ABSOLUTO):** DesignVersion v107; rampas Z=[-30,73,-11,61]/[11,61,30,73], Y=[0,00,13,86], sizeY=2,0; Output limpo; DataStore real inalterado (lastSeen 1798052503). Save **220** (TeamCreate).

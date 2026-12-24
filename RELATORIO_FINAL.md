@@ -570,3 +570,8 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 ## Atualizacao 2026-12-24 (teste, sem alteracao de codigo; versao salva 219): percurso a volta do plot
 
 - **Teste em Play (dono, Plot_4, Humanoid real a 16 studs/s via MoveTo):** fachada (abertura x -8..+8) → walkway (2,00; 3,00; -53,04) OK; borda oeste do PlotBase (-49,30; 2,00; -44,78) OK; escada lateral oeste ate ao topo (-48,85; 14,99; -12,63) OK; passadico ate ao vao do rail (-19,63; 15,20; -28,32) OK; mezanino (-10,75; 15,20; -35,40; Metal) OK. Nada bloqueou nem fez cair. Output limpo; DataStore inalterado.
+
+## Atualizacao 2026-12-24 (versao salva 220): rampa lateral refeita
+
+- **FactoryFloorBuilder (v107):** a rampa lateral (`SideStairRamp`) tinha a base 18 studs ao lado da escada (z=∓30) e quem chegava a escada (z=∓12) nao tinha por onde subir. A rampa foi refletida: base (chao, Y=0) agora em z=∓12 (na escada) e topo (Y=12,7) em z=∓30 (mezanino), inclinacao 35 graus, `CanCollide=true`, `Transparency=1`, `CanQuery=false`. Espessura 0,6 → 2,0 studs. O `SideStairBridge` acompanhou (topo da rampa em z=∓30).
+- **Playtest (como dono, VIP ABSOLUTO):** `UpperFloor` DesignVersion v107, 2 `SideStairRamp` com Z=[-30,73,-11,61]/[11,61,30,73] e Y=[0,00,13,86]; Output limpo; DataStore real inalterado (lastSeen 1798052503).

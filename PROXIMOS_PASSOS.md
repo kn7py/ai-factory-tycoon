@@ -229,4 +229,7 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
   3. **Subir a escada lateral oeste:** base da rampa (-49,14; 2,40; -29,51) → topo (-48,85; 14,99; -12,63) (SmoothPlastic). Rampa SideStairRamp (x=-48,8; z=-30..-12; y=-1→12,2) — subiu.
   4. **Atravessar o passadico oeste:** SideStairBridge de (-48,8; 12,2; -12) ate ao vao do rail (-19; 12,2; -28,3): chegou a (-19,63; 15,20; -28,32) — passou.
   5. **Entrar no mezanino:** MoveTo (-10; 12; -36) → (-10,75; 15,20; -35,40) no Deck (Material Metal; pes em 12,20) — entrou.
-- **Resultado:** nada bloqueou e o jogador nao caiu; nenhuma correcao necessaria. Output limpo; DataStore real inalterado. Sem save (nenhuma peca do place mudou).
+## Atualizacao 2026-12-24 (versao salva 220): rampa lateral refeita (base na escada, subida a partir do chao)
+
+- **FactoryFloorBuilder (v107, `Version="v107"`):** a rampa lateral (`SideStairRamp`) tinha a base 18 studs ao lado da escada (z=∓30) e quem chegava a escada (z=∓12) nao tinha por onde subir. A rampa foi refletida: base (chao, Y=0) agora em z=∓12 (na escada) e topo (Y=12,7) em z=∓30 (mezanino), inclinacao 35 graus, `CanCollide=true`, `Transparency=1`, `CanQuery=false`. A espessura passou de 0,6 para 2,0 studs para garantir colisao do Humanoid. O `SideStairBridge` acompanhou (topo da rampa em z=∓30).
+- **Playtest (como dono, VIP ABSOLUTO):** `UpperFloor` DesignVersion v107, 2 `SideStairRamp` com Z=[-30,73,-11,61]/[11,61,30,73] e Y=[0,00,13,86]; Output limpo (sem erros); DataStore real inalterado (lastSeen 1798052503).
