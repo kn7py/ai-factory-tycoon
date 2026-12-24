@@ -561,3 +561,8 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 
 - **`FactoryShellBuilder` v3:** `add` com `opts.collide` (default false); nova `ShellRoofHitbox` invisivel (96×1×96 em y=29,1; `CanCollide=true`, `CanQuery=false`) impede atravessar o teto.
 - **Testes:** Play como dono (VIP ABSOLUTO): DesignVersion v3, 1 parte com colisao; queda de y=36 pousa em cima do telhado (root 32,60); salto do mezanino com salto turbo para em root 26,49 (bate na hitbox em 28,6); Output limpo; DataStore real inalterado. Save 218 (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 219): detalhes de PCB no mapa
+
+- **`Workspace.MapDecor`:** 435 pecas decorativas novas (10 pastas: Traces, Vias, Leds, Capacitors, Resistors, Chips, Hardware, Silkscreen, Labels, SMD) nas margens livres do PCB: capacitores, resistores, chips QFP/SOIC, indutores, cristais, bateria CMOS, headers, tantalo, trilhas, vias, LEDs, contornos e rotulos de serigrafia. Sem colisao e sem query (nao afetam jogadores nem cliques).
+- **Verificacao:** 0 overlaps; Play: jogador anda na margem (200, 1, -39,1), Output limpo, DataStore real inalterado. Save 219 (TeamCreate).

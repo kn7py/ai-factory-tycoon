@@ -570,3 +570,9 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 
 - **FactoryShellBuilder (v3):** `add`: `p.CanCollide = opts.collide == true`, `p.CanQuery = p.CanCollide and (opts.query ~= false)`; `buildRoof`: `ShellRoofHitbox` (Part, 96×1×96, CFrame.new(0, ROOF_Y=29.1, 0), `collide=true, transparency=1, shadow=false, query=false`; faces 28,6/29,6). 868 partes (867+1), 1 com colisao.
 - **Testes (Play como dono, VIP ABSOLUTO, Plot_4):** DesignVersion v3; queda de y=36 local (12; -12) → root 32,60 (pes 29,60; SmoothPlastic); salto no deck (12,2) com salto turbo (80): root max 26,49 (topo ~28,7; hitbox em 28,6), final no deck 15,20; Output limpo; DataStore real inalterado (tokens 311960,2247; gems 348; factoryXp 38594,04; lastSeen 1798052503; factoryFloor=0). Save **218** (TeamCreate).
+
+## v104 — Detalhes de PCB no mapa (MapDecor, versao 219)
+
+- **Novo `Workspace.MapDecor`:** pastas Traces=24, Vias=36, Leds=24, Capacitors=40, Resistors=56, Chips=51, Hardware=66, Silkscreen=96, Labels=30, SMD=12; total 505 descendentes (435 BaseParts + 30 SurfaceGui + 30 TextLabel + 10 Folders). Tudo `Anchored=true, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false`.
+- **Conteudo:** C1..C7 (z=-84, leste), C8..C10 (z=-34, oeste), R1..R5 (z=82), R6..R8 (x=-400, ao longo de z), U1 QFP (296,10; 32 pinos), U2 SOIC (-290,26; 12 pinos), L1..L4, Y1, Y2, BT1, J1, J2, TC1 (6 tantalo), 8 parafusos, bus de trilhas + vias + 24 LEDs + 96 silks + 30 rotulos (SurfaceGui Face=Top, Font Code).
+- **Verificacao (Edit):** 0 overlaps com pecas do jogo; bounds x[-521.6..521.6] y[-2.25..29.4] z[-108.4..108.4]; badProp=0. **Play como dono:** MapDecor 505 descendentes; drop em (200,6,0) → root 1,00 (chao -2, SmoothPlastic); MoveTo (200,-2,-40) → chega a (200; 1,0; -39,1); Output limpo; DataStore real inalterado (tokens 311960,2247; gems 348; factoryXp 38594,04; lastSeen 1798052503). Save **219** (TeamCreate).
