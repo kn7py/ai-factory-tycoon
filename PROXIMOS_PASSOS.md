@@ -129,3 +129,10 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **`ClientMain` (v92):** `applyMovement` soma `MOVE.surgeBonus` (16) quando `state.speedSurgeUntil > os.time()` (o timer vem no snapshot do `StateChanged`) e agenda `applyMovement` para quando o surto expirar; `MOVE.surgeScheduled` evita callbacks repetidos e o limite de 200 registos locais do Luau.
 - **Escudo e ima:** a protecao contra empurrao/congelamento e o clique 2x ja sao validados pelos timers no perfil (gravados no DataStore); `applyBuffs` repoe apenas o estado no personagem.
 - **Testes:** `loadstring` OK. Play (VIP ABSOLUTO, 99 itens): usar `pushShield`+`speedSurge`+`dataMagnet` -> WalkSpeed 32, atributos preenchidos, `SpeedSurgeOrig` 16; matar e respawnar (5,4 s) -> novo Humanoid com WalkSpeed 32 e os 3 atributos; apos o surto expirar -> WalkSpeed 16, `Surge`/`Orig` nil; apos o ima expirar -> `Magnet` nil; Output sem erros. Rejoin real nao testado (mesmo caminho: `CharacterAdded` + `DataService.OnReady` + `state.speedSurgeUntil`). Save **202** (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 203): cooldown e rate limit para bomba e pulso de congelamento
+
+- **`ItemConfig`:** `pushBomb.Cooldown = 8` e `freezePulse.Cooldown = 10` (segundos).
+- **`InventoryService` (v93):** cooldown por item no servidor (`itemCooldown[player][id] = os.time() + def.Cooldown`), verificado no inicio de `use` antes de consumir o item; pedido bloqueado devolve `ActionResult` false com "aguarde Xs para usar outra vez." e nao gasta o item. Limpeza em `Players.PlayerRemoving`.
+- **Rate limit estrito:** `griefLimiter = RateLimiter.new(1)` (1 pedido/s por jogador) para itens com `Cooldown` (bomba e pulso); os restantes continuam no `useLimiter` (3/s). Pedidos em rajada sao descartados em silencio.
+- **Testes:** `loadstring` OK. Play (VIP ABSOLUTO): pushBomb -> true, +1,3 s -> false "aguarde 6s"; freezePulse -> true, +1,3 s -> false "aguarde 9s"; pushBomb apos 8,5 s -> true; freezePulse apos 11 s -> true; dataPack 2x -> true/true (sem cooldown); rajada de 8 pedidos a 0,8 s do uso -> 0 respostas (limiter); Output sem erros. Save **203**.

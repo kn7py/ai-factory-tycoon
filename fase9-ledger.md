@@ -519,3 +519,7 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 ## Atualizacao 2026-12-24 (versao salva 202)
 - **Buffs no spawn/rejoin:** `InventoryService` v92 com `applyBuffs(player)` (atributos `PushShieldUntil`, `SpeedSurgeUntil`, `DataMagnetUntil`, `SpeedSurgeOrig` no Humanoid, `WalkSpeed = base + 16`, limpeza por `task.delay`); ligado em `CharacterAdded`, `DataService.OnReady` e no `use`. `ClientMain.applyMovement` soma `MOVE.surgeBonus` (16) quando `state.speedSurgeUntil > os.time()` e reagenda ao expirar (`MOVE.surgeScheduled` para ficar dentro do limite de 200 locais).
 - **Testes:** loadstring OK; Play: 16 -> 32 ao usar os 3 itens; respawn com WalkSpeed 32 e atributos; expiracao repoe 16 e limpa atributos; Output limpo. Save 202.
+
+## Atualizacao 2026-12-24 (versao salva 203)
+- **Cooldowns (v93):** `ItemConfig` com `pushBomb.Cooldown = 8` e `freezePulse.Cooldown = 10`; `InventoryService` com `itemCooldown[player][id]` verificado no `use` (mensagem "aguarde Ns", nao gasta o item) e `griefLimiter = RateLimiter.new(1)` para itens com cooldown; limpeza no `PlayerRemoving`.
+- **Testes:** loadstring OK; Play: pushBomb/freezePulse bloqueados em cooldown (6s/9s restantes), voltam a funcionar apos 8,5 s / 11 s; dataPack sem cooldown; rajada x8 sem resposta; Output limpo. Save 203.
