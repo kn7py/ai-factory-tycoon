@@ -523,3 +523,12 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 - **Causa:** `selectionImage` (Frame com UIStroke ciano, UICorner 12) usado como `SelectionImageObject` dos botoes. Ao abrir o painel, `GuiService.SelectedObject = firstSelectable(panelScroll)` seleciona o primeiro botao do conteudo (LOJA: `Panel.Content.GemGrid.Gem_roboExtra.TextButton`, "★ 150 gemas"), e o Roblox desenha essa moldura.
 - **Correcao (v97, `ClientMain`):** remover o visual do `selectionImage` (agora Frame vazio com BackgroundTransparency = 1, sem UIStroke/UICorner); mantem-se como `SelectionImageObject` dos botoes para o Roblox nao usar a moldura padrao azul. Sem `local` novo (chunk no limite de 200).
 - **Verificacao:** `loadstring` OK; Play (VIP ABSOLUTO) com a LOJA aberta (tecla L): `GuiService.SelectedObject` = "★ 150 gemas", `SelectionImageObject` com 0 filhos e transparente; captura da janela do Studio sem moldura no botao; Output limpo. `save_place` **211** (TeamCreate). Nao publicado; Robux nao gastos.
+
+## Atualizacao 2026-12-24 (versao salva 212): padrao do bug do Lobby nos outros scripts do cliente (v98)
+
+- **Pedido:** verificar IntroController, EnvironmentMain e MachineFx para o mesmo padrao do bug do ClientMain (return no topo ou FindFirstChild de algo replicado antes dos filhos).
+- **IntroController:** sem return no topo; FindFirstChild so em GUI criado pelo proprio script e sempre protegido; sem o padrao.
+- **EnvironmentMain:** sem return no topo; GetDescendants + DescendantAdded; em Play 9/9 EnvBlink e 12/12 rotores animam; sem o padrao.
+- **MachineFx (bug encontrado):** `register` desistia em silencio se `inst:FindFirstChild("Hub")` fosse nil ou se os atributos ainda fossem 0; o modelo FXAnimated chega antes dos filhos/atributos -> **0/93** modelos animavam em Play (antes da correcao).
+- **Correcao (v98):** `retryArmed` + ligacoes `ChildAdded`/`AttributeChanged` para voltar a chamar `register` quando o Hub/atributos chegarem; `unregister` limpa `retryArmed`.
+- **Testes em Play:** simulacao (tag antes do Hub / antes dos atributos) passou de "nao anima" para "anima"; no jogo, 30/30 modelos a <=190 studs da camara animam (os outros 63 estao fora do limite MAX_DIST=190); Output limpo; `loadstring` OK. `save_place` **212** (TeamCreate).

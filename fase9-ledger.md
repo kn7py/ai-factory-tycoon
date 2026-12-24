@@ -541,3 +541,8 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 - **Sem moldura de selecao (v97):** a barra azul-ciano era o `selectionImage` (UIStroke ciano + UICorner) usado como `SelectionImageObject` dos botoes, desenhado quando `GuiService.SelectedObject` aponta para um botao (ao abrir o painel = primeiro botao do conteudo, ex. "★ 150 gemas"; ao rolar, a moldura ficava dessincronizada fora do painel).
 - **Fix no `ClientMain`:** `selectionImage` passou a Frame vazio invisivel (BackgroundTransparency 1, sem UIStroke/UICorner); mantido como `SelectionImageObject` para suprimir a moldura padrao do Roblox. Sem `local` novo.
 - **Testes:** loadstring OK; Play: LOJA aberta (tecla L), SelectedObject = GemGrid.Gem_roboExtra.TextButton, SelectionImageObject vazio/transparente, captura sem moldura, Output limpo. Save 211.
+
+## Atualizacao 2026-12-24 (versao salva 212)
+- **Padrao do bug do Lobby nos scripts do cliente (v98):** IntroController e EnvironmentMain sem o padrao (sem return de topo; FindFirstChild so em GUI proprio). MachineFx tinha: `register` saia em silencio se o Hub (FindFirstChild) ou os atributos ainda nao tinham chegado -> 0/93 modelos FXAnimated animavam em Play.
+- **Fix:** `retryArmed` + `ChildAdded`/`AttributeChanged` para re-tentar o `register` quando o Hub/atributos chegarem; `unregister` limpa.
+- **Testes:** simulacao com Hub/atributos atrasados passou a animar; 30/30 modelos a <=190 studs animam; Output limpo; save 212.
