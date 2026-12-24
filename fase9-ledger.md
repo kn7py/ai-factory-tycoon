@@ -527,3 +527,8 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 ## Atualizacao 2026-12-24 (versao salva 206)
 - **Bug dos buffs de corrida/salto:** causa no `ClientMain`: bloco da neve de Natal com `if not spawnPoint then return end` ao nivel de topo; o `Lobby` replica antes dos filhos -> `FindFirstChild("SpawnPoint")` nil -> `return` abortava o script antes de `applyMovement`. Fix: `lobby:WaitForChild("SpawnPoint", 5)` + bloco dentro de `if spawnPoint then ... end`; prints `[Dbg]` removidos.
 - **Testes:** Play VIP ABSOLUTO: HudReady true, LobbySnow true, AmbientFx true, WalkSpeed 22 / JumpPower 80 / UseJumpPower true, speedSurge -> 38 -> 22, respawn 22/80, Output limpo. Save 206.
+
+## Atualizacao 2026-12-24 (versao salva 207)
+- **Popups offline (v95):** playtest com `pendingOffline = 5000/2500/900` (harness em Play, VIP off + `MemoryOnly=true`, `computeRates` -> 0). Popup apareceu; clique em "Coletar" -> `RequestClaimOffline` ok (tokens 1000->6000, data 1000->3500) mas erro `ClientMain:3377 attempt to index nil with 'dismissed'`: `offlinePopup`/`offlineBackdrop` declarados depois do handler.
+- **Fix:** bloco do backdrop + `local offlinePopup` movidos para antes do `offBtn.Activated`; handler do backdrop usa `offlinePopup.dismissed = true` (removido o global morto `offlineDismissed`).
+- **Reteste:** popup/backdrop escondem (Visible=false), pending 0/0/0, stats 6000/3500, Output limpo. Save 207.
