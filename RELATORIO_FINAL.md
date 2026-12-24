@@ -545,3 +545,8 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 - **Pedido:** indicador no HUD com o tempo restante do escudo, surto de velocidade e ima de dados (atributos `PushShieldUntil`, `SpeedSurgeUntil`, `DataMagnetUntil` no Humanoid).
 - **Cliente (`ClientMain`):** novo `BuffHud` (Frame em (10, 222), 236x66, por baixo do cartao de missao) criado por `panelExtra.buildBuffHud()` (sem `local` novo no topo); 3 linhas `"🛡 Escudo Ns"` (ciano), `"⚡ Velocidade Ns"` (lima), `"🧲 Ímã Ns"` (dourado). O Heartbeat (cada 15 ticks) le os atributos do Humanoid e atualiza com `Format.time`; o frame fica visivel so quando ha um buff ativo.
 - **Testes em Play:** "🛡 Escudo 24s", "⚡ Velocidade 24s", "🧲 Ímã 54s" visiveis; depois de expirar -> `BuffHud.Visible=false` e linhas escondidas; Output limpo; perfil nao gravado (MemoryOnly). `save_place` **215** (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 216): acesso lateral ao mezanino (escadas de servico do casco)
+
+- **`FactoryFloorBuilder` v101:** aberturas de 3,4 studs nos rails laterais do mezanino (z=-30,6..-27,2; `RailBarrier` lateral de 18,8 para 15,4) e 4 peças invisíveis de colisão (`CanCollide=true, Transparency=1, CanQuery=false`): 2 `SideStairRamp` (36,3°; x=±48,8; do `PlotBase` y=-1,0 até Y=12,2; z=∓30→∓12) e 2 `SideStairBridge` (Y=12,2; até ao vão do rail em z=-28,9; 34,26 e 50,6 studs). Escada central intacta.
+- **Testes:** `loadstring` OK; Play como dono (VIP ABSOLUTO): DesignVersion v101, rampas/passadiços `collide=true`, subida pelas duas escadas laterais até ao deck (floor=Metal) e escada central até ao deck; Output limpo; DataStore real inalterado (lastSeen 1798052503, factoryFloor=0). Save 216 (TeamCreate).

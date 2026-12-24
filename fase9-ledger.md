@@ -554,3 +554,8 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 ## Atualizacao 2026-12-24 (versao salva 215)
 - **Indicador de buffs no HUD (v100):** `panelExtra.buildBuffHud()` cria o BuffHud (10,222) com 3 linhas; Heartbeat (15 ticks) le `PushShieldUntil`, `SpeedSurgeUntil`, `DataMagnetUntil` do Humanoid e mostra "Escudo/Velocidade/Ímã Ns"; esconde quando expiram.
 - **Testes:** valores visiveis no HUD (24s/24s/54s), Visible=false apos expirar, Output limpo; save 215.
+
+## v101 — Acesso lateral ao mezanino pelas escadas de servico do casco (versao 216)
+
+- **FactoryFloorBuilder (v101):** `railZ(XMIN, ZMIN, ZMAX - 3.4, true)` e `railZ(XMAX, ZMIN, ZMAX - 3.4, true)` (vão em z=-30,6..-27,2; 2 RailBarrier laterais passam a 15,4 de comprimento; +8/-4 peças: 335 no total). Novas peças invisíveis `SideStairRamp` (2; x=±48,8; 2,2×0,6×22,32; `CFrame.Angles(∓36,3°,0,0)`; base y=-1,0 em z=∓30; topo y=12,2 em z=∓12) e `SideStairBridge` (2; 2,2×0,6×(34,26/50,6); y=11,9; do topo da rampa ao vão do rail em z=-28,9; +1,0 stud para sobrepor deck e rampa). `collide=true, transparency=1, shadow=false, query=false`.
+- **Testes:** `loadstring` OK; Play (VIP ABSOLUTO, Plot_4): `UpperFloor` v101; rampa esquerda base (-49,05; 2,00; -31,50) → topo (-48,80; 15,20; -12,00) → bridge → deck (-16,56; 15,20; -28,88; Metal); rampa direita → deck (17,19; 15,20; -29,10; Metal); escada central base → deck (0; 15,20; -29,73; Metal); Output limpo; DataStore real inalterado (tokens 311960,2247; gems 348; factoryXp 38594,04; lastSeen 1798052503; factoryFloor=0). Save **216** (TeamCreate).
