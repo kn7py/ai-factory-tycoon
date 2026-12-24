@@ -550,3 +550,9 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 
 - **`FactoryFloorBuilder` v101:** aberturas de 3,4 studs nos rails laterais do mezanino (z=-30,6..-27,2; `RailBarrier` lateral de 18,8 para 15,4) e 4 peças invisíveis de colisão (`CanCollide=true, Transparency=1, CanQuery=false`): 2 `SideStairRamp` (36,3°; x=±48,8; do `PlotBase` y=-1,0 até Y=12,2; z=∓30→∓12) e 2 `SideStairBridge` (Y=12,2; até ao vão do rail em z=-28,9; 34,26 e 50,6 studs). Escada central intacta.
 - **Testes:** `loadstring` OK; Play como dono (VIP ABSOLUTO): DesignVersion v101, rampas/passadiços `collide=true`, subida pelas duas escadas laterais até ao deck (floor=Metal) e escada central até ao deck; Output limpo; DataStore real inalterado (lastSeen 1798052503, factoryFloor=0). Save 216 (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 217): WalkSpeed so no cliente (Speed Surge)
+
+- **`InventoryService` v102:** `applyBuffs` so mantem o timer e o atributo `SpeedSurgeUntil` (sem `WalkSpeed`, sem `SpeedSurgeOrig`/`SPEED_SURGE_BONUS`); `freezePulse` so define `FrozenUntil` (sem `WalkSpeed`, sem `FrozenOrig`). O servidor nunca escreve `WalkSpeed`.
+- **`ClientMain` v102:** `applyMovement` e o unico lugar que define `WalkSpeed`: base do passe sprint (22) ou 16, +16 com Speed Surge, ×0,3 com `FrozenUntil`; reagenda no fim dos timers (`MOVE.freezeScheduled`).
+- **Testes:** Play como dono (VIP ABSOLUTO, sprint=true): 22 → 38 no uso → 38 apos respawn → 22 no fim (nao 16); congelado 6,6 → 22; Output limpo; DataStore real inalterado. Save 217 (TeamCreate).
