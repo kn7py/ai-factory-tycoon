@@ -220,3 +220,13 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
   - **Trilhas (Traces/Vias):** bus de 4 trilhas (1 neon cyan) + horizontais + diagonais + vias douradas; bus exterior em x=+-468..480.
   - **Leds:** 24 LED SMD neon; **Silkscreen:** 96 barras brancas (contornos); **Labels:** 30 rotulos de serigrafia (C1..C10, R1..R8, U1, U2, L1..L4, Y1, Y2, BT1, J1, J2, TC1) com SurfaceGui; **Hardware:** 8 parafusos. Tudo Anchored, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false.
 - **Verificacao:** 0 overlaps com pecas do jogo (GetPartBoundsInBox); bounds x[-521.6..521.6] y[-2.25..29.4] z[-108.4..108.4]; Play como dono: jogador pousa na margem em (200; 1,0; 0) e anda ate z=-39,1 (nada bloqueia); Output limpo; DataStore real inalterado (lastSeen 1798052503). Save **219**.
+
+## Atualizacao 2026-12-24 (teste, sem alteracao de codigo; versao salva 219): percurso do jogador a volta do plot
+
+- **Percurso testado em Play (como dono, Plot_4, Humanoid real andando a 16 studs/s via MoveTo, fisica normal):**
+  1. **Sair pela fachada:** de (x=2; z=-38; terreo) ate (2,00; 3,00; -53,04) no walkway (Material Concrete). A abertura da fachada e x -8..+8 (entre EntrancePost x=-12 e x=+12; DockPost em x=-6, 0, +6; passagem livre em x=2) — passou.
+  2. **Contornar pela borda do PlotBase:** walkway (-48,20; 3,00; -53,98) → borda oeste (-49,30; 2,00; -44,78) (Material Slate; pes em -1,00). Borda livre (faixa x 48..50 do PlotBase) — passou.
+  3. **Subir a escada lateral oeste:** base da rampa (-49,14; 2,40; -29,51) → topo (-48,85; 14,99; -12,63) (SmoothPlastic). Rampa SideStairRamp (x=-48,8; z=-30..-12; y=-1→12,2) — subiu.
+  4. **Atravessar o passadico oeste:** SideStairBridge de (-48,8; 12,2; -12) ate ao vao do rail (-19; 12,2; -28,3): chegou a (-19,63; 15,20; -28,32) — passou.
+  5. **Entrar no mezanino:** MoveTo (-10; 12; -36) → (-10,75; 15,20; -35,40) no Deck (Material Metal; pes em 12,20) — entrou.
+- **Resultado:** nada bloqueou e o jogador nao caiu; nenhuma correcao necessaria. Output limpo; DataStore real inalterado. Sem save (nenhuma peca do place mudou).

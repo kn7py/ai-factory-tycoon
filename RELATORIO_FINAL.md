@@ -566,3 +566,7 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 
 - **`Workspace.MapDecor`:** 435 pecas decorativas novas (10 pastas: Traces, Vias, Leds, Capacitors, Resistors, Chips, Hardware, Silkscreen, Labels, SMD) nas margens livres do PCB: capacitores, resistores, chips QFP/SOIC, indutores, cristais, bateria CMOS, headers, tantalo, trilhas, vias, LEDs, contornos e rotulos de serigrafia. Sem colisao e sem query (nao afetam jogadores nem cliques).
 - **Verificacao:** 0 overlaps; Play: jogador anda na margem (200, 1, -39,1), Output limpo, DataStore real inalterado. Save 219 (TeamCreate).
+
+## Atualizacao 2026-12-24 (teste, sem alteracao de codigo; versao salva 219): percurso a volta do plot
+
+- **Teste em Play (dono, Plot_4, Humanoid real a 16 studs/s via MoveTo):** fachada (abertura x -8..+8) → walkway (2,00; 3,00; -53,04) OK; borda oeste do PlotBase (-49,30; 2,00; -44,78) OK; escada lateral oeste ate ao topo (-48,85; 14,99; -12,63) OK; passadico ate ao vao do rail (-19,63; 15,20; -28,32) OK; mezanino (-10,75; 15,20; -35,40; Metal) OK. Nada bloqueou nem fez cair. Output limpo; DataStore inalterado.

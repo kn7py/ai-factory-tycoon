@@ -576,3 +576,9 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 - **Novo `Workspace.MapDecor`:** pastas Traces=24, Vias=36, Leds=24, Capacitors=40, Resistors=56, Chips=51, Hardware=66, Silkscreen=96, Labels=30, SMD=12; total 505 descendentes (435 BaseParts + 30 SurfaceGui + 30 TextLabel + 10 Folders). Tudo `Anchored=true, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false`.
 - **Conteudo:** C1..C7 (z=-84, leste), C8..C10 (z=-34, oeste), R1..R5 (z=82), R6..R8 (x=-400, ao longo de z), U1 QFP (296,10; 32 pinos), U2 SOIC (-290,26; 12 pinos), L1..L4, Y1, Y2, BT1, J1, J2, TC1 (6 tantalo), 8 parafusos, bus de trilhas + vias + 24 LEDs + 96 silks + 30 rotulos (SurfaceGui Face=Top, Font Code).
 - **Verificacao (Edit):** 0 overlaps com pecas do jogo; bounds x[-521.6..521.6] y[-2.25..29.4] z[-108.4..108.4]; badProp=0. **Play como dono:** MapDecor 505 descendentes; drop em (200,6,0) → root 1,00 (chao -2, SmoothPlastic); MoveTo (200,-2,-40) → chega a (200; 1,0; -39,1); Output limpo; DataStore real inalterado (tokens 311960,2247; gems 348; factoryXp 38594,04; lastSeen 1798052503). Save **219** (TeamCreate).
+
+## Teste — Percurso a volta do plot (sem alteracao de codigo; versao salva 219)
+
+- **Play como dono (Plot_4, MoveTo, Humanoid 16/s):** start (2, 3.24, -37,6) → out (2,00; 3,00; -53,04) walkway [abertura da fachada x -8..+8; DockPost em -6/0/+6; passou em x=2] → cornerW (-48,20; 3,00; -53,98) → bordaW (-49,30; 2,00; -44,78) Slate → rampBase (-49,14; 2,40; -29,51) → rampTop (-48,85; 14,99; -12,63) → bridgeGap (-19,63; 15,20; -28,32) → mezz (-10,75; 15,20; -35,40) Metal.
+- **Raycasts do deck:** Deck 12,20 em x ±19 / z -44..-28; RailBarrier 17,00 em z=-46; StairRamp central em z=-26 (11,50) / -24 (10,34); SideStairRamp oeste x=-48,8 z -28..-12 (0,47→12,20); rampa leste z 12..30.
+- **Resultado:** nenhum bloqueio, nenhuma queda; sem correcoes. Output limpo; DataStore real inalterado (lastSeen 1798052503). Sem save.
