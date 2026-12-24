@@ -523,3 +523,7 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 ## Atualizacao 2026-12-24 (versao salva 203)
 - **Cooldowns (v93):** `ItemConfig` com `pushBomb.Cooldown = 8` e `freezePulse.Cooldown = 10`; `InventoryService` com `itemCooldown[player][id]` verificado no `use` (mensagem "aguarde Ns", nao gasta o item) e `griefLimiter = RateLimiter.new(1)` para itens com cooldown; limpeza no `PlayerRemoving`.
 - **Testes:** loadstring OK; Play: pushBomb/freezePulse bloqueados em cooldown (6s/9s restantes), voltam a funcionar apos 8,5 s / 11 s; dataPack sem cooldown; rajada x8 sem resposta; Output limpo. Save 203.
+
+## Atualizacao 2026-12-24 (versao salva 206)
+- **Bug dos buffs de corrida/salto:** causa no `ClientMain`: bloco da neve de Natal com `if not spawnPoint then return end` ao nivel de topo; o `Lobby` replica antes dos filhos -> `FindFirstChild("SpawnPoint")` nil -> `return` abortava o script antes de `applyMovement`. Fix: `lobby:WaitForChild("SpawnPoint", 5)` + bloco dentro de `if spawnPoint then ... end`; prints `[Dbg]` removidos.
+- **Testes:** Play VIP ABSOLUTO: HudReady true, LobbySnow true, AmbientFx true, WalkSpeed 22 / JumpPower 80 / UseJumpPower true, speedSurge -> 38 -> 22, respawn 22/80, Output limpo. Save 206.
