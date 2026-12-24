@@ -590,3 +590,8 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 
 - **FactoryFloorBuilder (v108):** adicionadas marcas neon discretas (cyan, transparency 0,35/0,45, CanCollide=false, CanQuery=false, CastShadow=false) no inicio da rampa (`SideStairMark`, patamar no chao, z=∓12) e ao longo da rampa e do passadico (`SideStairStripe`, 3 na rampa + 2 no bridge). 2 marks + 10 stripes por mezanino (5 por lado). Sem alteracao da rampa/bridge.
 - **Testes (Play como dono, VIP ABSOLUTO):** DesignVersion v108; parts=347; Output limpo; DataStore real inalterado. Save **224** (TeamCreate).
+
+## v107 — Simplificacao do bloco lateral (versao 226)
+
+- **FactoryFloorBuilder (v110):** removidas as 10 faixas `SideStairStripe` (3 na rampa + 2 no passadico por lado) que eram decorativas; mantido o patamar `SideStairMark` (2 por mezanino). Rampa, bridge e escada central intocados. parts=337 (era 347).
+- **Verificacao (Play como dono, VIP ABSOLUTO):** DesignVersion v110; `StairRamp=true`, `RailBarrier=true`; Output limpo; DataStore real inalterado. Save **226** (TeamCreate).

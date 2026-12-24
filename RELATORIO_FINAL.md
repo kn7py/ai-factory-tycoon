@@ -580,3 +580,8 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 
 - **FactoryFloorBuilder (v108):** adicionadas marcas neon discretas (cyan, transparency 0,35/0,45, CanCollide=false, CanQuery=false, CastShadow=false) no inicio da rampa (`SideStairMark`, patamar no chao, z=∓12) e ao longo da rampa e do passadico (`SideStairStripe`, 3 na rampa + 2 no bridge). 2 marks + 10 stripes por mezanino (5 por lado). Sem alteracao da rampa/bridge.
 - **Playtest (como dono, VIP ABSOLUTO):** DesignVersion v108; parts=347; Output limpo; DataStore real inalterado.
+
+## Atualizacao 2026-12-24 (versao salva 226): simplificacao do bloco lateral
+
+- **FactoryFloorBuilder (v110):** removidas as 10 faixas `SideStairStripe` (3 na rampa + 2 no passadico por lado) que eram decorativas; mantido o patamar `SideStairMark` (2 por mezanino). Rampa, bridge e escada central intocados. parts=337 (era 347).
+- **Verificacao (Play como dono, VIP ABSOLUTO):** DesignVersion v110; `StairRamp=true`, `RailBarrier=true`; Output limpo; DataStore real inalterado.
