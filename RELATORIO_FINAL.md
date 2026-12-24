@@ -539,3 +539,9 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 - **Servidor:** `InventoryService.use` publica `player:SetAttribute("ItemReady_" .. id, workspace:GetServerTimeNow() + cooldown)` ao aplicar o cooldown (base de tempo sincronizada com o cliente).
 - **Cliente (`ClientMain`):** em `renderSocial`, o botao USAR de itens com `def.Cooldown > 0` e guardado em `panelExtra.bagCd[id]` e nasce com `"aguarde Ns"` se o cooldown ainda corre; o Heartbeat (cada 15 ticks) actualiza a contagem e volta a `"USAR"` dourado no fim. Sem `local` novo no topo.
 - **Testes em Play:** atributo definido no uso e chega ao cliente; 2o uso de pushBomb recusado; painel SOCIAL: Bomba de Empurrao "aguarde 7s", Pulso de Congelamento "aguarde 10s" (cinza); outros itens "USAR" dourado; depois do fim volta a "USAR". Output limpo; sem gravar o perfil (MemoryOnly). `save_place` **213** (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 215): indicador de buffs no HUD (v100)
+
+- **Pedido:** indicador no HUD com o tempo restante do escudo, surto de velocidade e ima de dados (atributos `PushShieldUntil`, `SpeedSurgeUntil`, `DataMagnetUntil` no Humanoid).
+- **Cliente (`ClientMain`):** novo `BuffHud` (Frame em (10, 222), 236x66, por baixo do cartao de missao) criado por `panelExtra.buildBuffHud()` (sem `local` novo no topo); 3 linhas `"🛡 Escudo Ns"` (ciano), `"⚡ Velocidade Ns"` (lima), `"🧲 Ímã Ns"` (dourado). O Heartbeat (cada 15 ticks) le os atributos do Humanoid e atualiza com `Format.time`; o frame fica visivel so quando ha um buff ativo.
+- **Testes em Play:** "🛡 Escudo 24s", "⚡ Velocidade 24s", "🧲 Ímã 54s" visiveis; depois de expirar -> `BuffHud.Visible=false` e linhas escondidas; Output limpo; perfil nao gravado (MemoryOnly). `save_place` **215** (TeamCreate).

@@ -550,3 +550,7 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 ## Atualizacao 2026-12-24 (versao salva 213)
 - **Cooldown no botao USAR (v99):** InventoryService publica `ItemReady_<id>` no player (GetServerTimeNow + cooldown); ClientMain guarda os botoes da mochila com cooldown em `panelExtra.bagCd` e o Heartbeat (15 ticks) mostra "aguarde Ns" e volta a "USAR" dourado.
 - **Testes:** atributo no uso e visivel no cliente; painel SOCIAL: Bomba "aguarde 7s", Pulso "aguarde 10s", resto "USAR"; volta a "USAR" no fim; Output limpo; save 213.
+
+## Atualizacao 2026-12-24 (versao salva 215)
+- **Indicador de buffs no HUD (v100):** `panelExtra.buildBuffHud()` cria o BuffHud (10,222) com 3 linhas; Heartbeat (15 ticks) le `PushShieldUntil`, `SpeedSurgeUntil`, `DataMagnetUntil` do Humanoid e mostra "Escudo/Velocidade/Ímã Ns"; esconde quando expiram.
+- **Testes:** valores visiveis no HUD (24s/24s/54s), Visible=false apos expirar, Output limpo; save 215.
