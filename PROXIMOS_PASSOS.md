@@ -159,3 +159,10 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
   - `offText.Text` preenchido sempre que ha `pendingOffline` (`if po then`).
   - Nota: um `local function` novo estourava o limite de 200 registos locais do Luau (o chunk esta no limite); a funcao vive na tabela `offlinePopup`, sem novo local.
 - **Testes (Play, VIP ABSOLUTO, harness temporario so em Play):** `loadstring` OK; popup visivel com pending 5000/2500/900; clique real em Coletar -> tokens 1000 -> 6000, data 1000 -> 3500, pending 0/0/0, popup/backdrop escondidos; Output sem erros. Save **210** (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 211): remover a moldura/barra de selecao (v97)
+
+- **Problema reportado:** barra azul-ciano arredondada que aparecia quando um objeto ficava selecionado (nas imagens: a volta do botao "★ 150 gemas" na LOJA e, ao rolar a lista, a moldura ficava dessincronizada, acima do painel).
+- **Causa:** o `selectionImage` (Frame com UIStroke ciano, thickness 2, transparency 0.2, UICorner 12) usado como `SelectionImageObject` dos botoes; ao abrir o painel, `GuiService.SelectedObject = firstSelectable(panelScroll)` seleciona o primeiro botao do conteudo (na LOJA, `Panel.Content.GemGrid.Gem_roboExtra.TextButton`, "★ 150 gemas") e o Roblox desenha essa moldura.
+- **Correcao (v97, `ClientMain`):** o `selectionImage` passou a um Frame vazio invisivel (BackgroundTransparency = 1, sem UIStroke nem UICorner); continua a ser o `SelectionImageObject` dos botoes para suprimir a moldura azul padrao do Roblox. Nenhum `local` novo adicionado (limite de 200 registos locais).
+- **Testes (Play, VIP ABSOLUTO):** `loadstring` OK; loja aberta com a tecla L -> `GuiService.SelectedObject = Panel.Content.GemGrid.Gem_roboExtra.TextButton` ("★ 150 gemas") com `SelectionImageObject` = SelectionImage (0 filhos, BackgroundTransparency 1); captura da janela sem moldura a volta do botao; Output limpo. Save **211** (TeamCreate).

@@ -536,3 +536,8 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 ## Atualizacao 2026-12-24 (versao salva 210)
 - **Popup offline (v96, revisao):** `offlinePopup = { dismissed = false }` + `offlinePopup.dismiss()` (botao Coletar e toque fora); removida a chave `key`/reset; handler do botao sem `if` duplicado; AnchorPoint/Position e Size sem repeticoes; `offText.Text` com `if po then`. Um `local function` novo estourava o limite de 200 locais do Luau -> funcao na tabela.
 - **Testes:** loadstring OK; Play (harness temporario, pending 5000/2500/900): popup visivel, clique real -> tokens 6000, data 3500, pending 0, popup/backdrop false, Output limpo. Save 210.
+
+## Atualizacao 2026-12-24 (versao salva 211)
+- **Sem moldura de selecao (v97):** a barra azul-ciano era o `selectionImage` (UIStroke ciano + UICorner) usado como `SelectionImageObject` dos botoes, desenhado quando `GuiService.SelectedObject` aponta para um botao (ao abrir o painel = primeiro botao do conteudo, ex. "★ 150 gemas"; ao rolar, a moldura ficava dessincronizada fora do painel).
+- **Fix no `ClientMain`:** `selectionImage` passou a Frame vazio invisivel (BackgroundTransparency 1, sem UIStroke/UICorner); mantido como `SelectionImageObject` para suprimir a moldura padrao do Roblox. Sem `local` novo.
+- **Testes:** loadstring OK; Play: LOJA aberta (tecla L), SelectedObject = GemGrid.Gem_roboExtra.TextButton, SelectionImageObject vazio/transparente, captura sem moldura, Output limpo. Save 211.
