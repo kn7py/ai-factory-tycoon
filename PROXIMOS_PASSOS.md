@@ -253,3 +253,9 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 
 - **MapDecor:** adicionados 64 `PointLight` (Brightness 0,3-0,6, Range 6-10, Shadows=false) aos 24 LEDs (Brightness 0,6, Range 10), 4 trilhas neon (Brightness 0,4, Range 8) e 36 vias (Brightness 0,3, Range 6). Cor do PointLight = cor da parte. Sem alteracao de geometria.
 - **Verificacao (Edit):** 64 PointLights; Output limpo. Save **228** (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 236): saida pelo telhado (escada de servico lateral)
+
+- **FactoryShellBuilder (v16):** adicionada rampa invisivel `ShellLadderRamp` (4x29x4, CanCollide=true, Transparency=1) na escada de servico lateral (x=±48,95, z=∓12), cobrindo de y=0 a y=29. Adicionado trigger `ShellLadderExit` (2x2x2, CanTouch=true, Transparency=1) no topo da escada (y=29,5). Add function atualizada para suportar `opts.touch`.
+- **ShellLadderExitHandler (Script):** novo script em ServerScriptService que monitoriza jogadores proximos dos triggers (distancia < 4 studs, Y > 10) via Heartbeat e teleporta para o chao (y=3, convertido para world space). Cooldown de 2s por jogador.
+- **Verificacao (Play como dono, VIP ABSOLUTO):** DesignVersion v16; 2 rampas + 2 triggers; descida testada com sucesso em ambos os lados (teleport de y=30 para y=1/chao). Output limpo; DataStore real inalterado. Save **236** (TeamCreate).
