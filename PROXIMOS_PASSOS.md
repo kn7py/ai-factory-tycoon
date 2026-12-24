@@ -264,3 +264,12 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 
 - **FactoryShellBuilder (v22):** adicionadas 6 hitboxes invisiveis `ShellWallHitbox` nas paredes do casco para impedir jogadores de atravessar: laterais (2, 10x28,6x94, de y=0 a y=28,6), traseira (1, 94x28,6x4), frente laterais (2, 15,6x28,6x4) e frente superior (1, 24,4x6,3x4). Todas com CanCollide=true, Transparency=1, CanQuery=false, CanTouch=false, CastShadow=false. Rampa lateral, trigger e handler do telhado (v16) mantidos.
 - **Verificacao (Play como dono, VIP ABSOLUTO):** DesignVersion v22; 6 hitboxes; jogador bloqueado pelas paredes laterais (testado: teleport para dentro do plot, caminhada em direcao a parede para em x≈-98,4, antes da parede em x≈-103,9). Output limpo; DataStore real inalterado. Save **241** (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 242): detalhe decorativo nos corredores e beiradas (estilo PCB)
+
+- **Novo `Workspace.CorridorDecor`:** 4516 partes decorativas no estilo PCB (traces, vias, LEDs, chips) distribuidas em 26 subpastas:
+  - 14 corredores horizontais entre plots (22 partes cada, traces + vias + LEDs + chips)
+  - 8 corredores verticais entre as duas linhas de plots (268 partes cada)
+  - 4 beiradas do mapa (Norte, Sul, Leste, Oeste) com grades de traces + vias + LEDs + chips (345-694 partes cada)
+- **Propriedades:** todas as partes `Anchored=true, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false` (sem colisao, sem bloquear jogadores).
+- **Verificacao (Edit):** 4516 partes, 0 bad props. Output limpo. Save **242** (TeamCreate).
