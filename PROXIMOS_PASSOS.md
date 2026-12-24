@@ -148,3 +148,14 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **Playtest do popup offline (v95):** com `pendingOffline = { tokens = 5000, data = 2500, seconds = 900 }` (injetado por um Script de teste so em Play, com `VipAbsoluto.Enabled = false` e `DataService.MemoryOnly = true` para nao gravar), o popup apareceu com "Voce ficou fora por 15m 0s / Ganhou +5.00K tokens e +2.50K dados de producao offline". O clique em "Coletar" chamava `RequestClaimOffline` (claim OK: tokens 1000 -> 6000, data 1000 -> 3500, pendingOffline 0) mas dava erro no cliente: `ClientMain:3377: attempt to index nil with 'dismissed'` — o handler do botao usava `offlinePopup` e `offlineBackdrop`, declarados 20 linhas abaixo (locals so existem depois da declaracao).
 - **Correcao (v95, `ClientMain`):** o bloco do `offlineBackdrop` e o `local offlinePopup = { dismissed = false, key = "" }` passaram para antes do `offBtn.Activated:Connect(...)`; o handler do backdrop passou a usar `offlinePopup.dismissed = true` (antes escrevia o global morto `offlineDismissed`).
 - **Testes (Play, apos a correcao):** popup visivel com pending 5000/2500/900; clique real no botao Coletar -> popup.Visible=false, backdrop.Visible=false; tokens 6000, data 3500, tokensTotal 6000, stats tokens/dados 6000/3500, pendingOffline 0/0/0; Output limpo. Perfil real nao gravado. Save **207** (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 210): revisao do popup offline (mais simples)
+
+- **`ClientMain`, popup offline simplificado (v96):**
+  - `offlinePopup` passou a `{ dismissed = false }` com o metodo `offlinePopup.dismiss()` (marca dismissed e esconde `offlineGui`/`offlineBackdrop`); os dois handlers (botao Coletar e toque fora) chamam-no em vez de repetirem as 3 linhas.
+  - Removida a chave `key` (tokens:data) e o reset de `dismissed` em `refreshHudLayout`: o `pendingOffline` so e definido no carregamento do perfil, por isso a chave nunca mudava.
+  - Handler do botao sem a verificacao duplicada de `pendingOffline` (o botao so esta clicavel com o popup visivel e o servidor valida o claim).
+  - `AnchorPoint`/`Position` definidos uma vez na criacao (antes eram repetidos em 3 sitios); `offlineGui.Size` do `refreshHudLayout` numa linha (`math.min(340, w - 20)`) em vez de um valor por ramo.
+  - `offText.Text` preenchido sempre que ha `pendingOffline` (`if po then`).
+  - Nota: um `local function` novo estourava o limite de 200 registos locais do Luau (o chunk esta no limite); a funcao vive na tabela `offlinePopup`, sem novo local.
+- **Testes (Play, VIP ABSOLUTO, harness temporario so em Play):** `loadstring` OK; popup visivel com pending 5000/2500/900; clique real em Coletar -> tokens 1000 -> 6000, data 1000 -> 3500, pending 0/0/0, popup/backdrop escondidos; Output sem erros. Save **210** (TeamCreate).

@@ -532,3 +532,7 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 - **Popups offline (v95):** playtest com `pendingOffline = 5000/2500/900` (harness em Play, VIP off + `MemoryOnly=true`, `computeRates` -> 0). Popup apareceu; clique em "Coletar" -> `RequestClaimOffline` ok (tokens 1000->6000, data 1000->3500) mas erro `ClientMain:3377 attempt to index nil with 'dismissed'`: `offlinePopup`/`offlineBackdrop` declarados depois do handler.
 - **Fix:** bloco do backdrop + `local offlinePopup` movidos para antes do `offBtn.Activated`; handler do backdrop usa `offlinePopup.dismissed = true` (removido o global morto `offlineDismissed`).
 - **Reteste:** popup/backdrop escondem (Visible=false), pending 0/0/0, stats 6000/3500, Output limpo. Save 207.
+
+## Atualizacao 2026-12-24 (versao salva 210)
+- **Popup offline (v96, revisao):** `offlinePopup = { dismissed = false }` + `offlinePopup.dismiss()` (botao Coletar e toque fora); removida a chave `key`/reset; handler do botao sem `if` duplicado; AnchorPoint/Position e Size sem repeticoes; `offText.Text` com `if po then`. Um `local function` novo estourava o limite de 200 locais do Luau -> funcao na tabela.
+- **Testes:** loadstring OK; Play (harness temporario, pending 5000/2500/900): popup visivel, clique real -> tokens 6000, data 3500, pending 0, popup/backdrop false, Output limpo. Save 210.
