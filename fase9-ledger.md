@@ -511,3 +511,7 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 - **MachineFx:** suporta Spin2, Swing e GlowPulse.
 - **MachineService:** `applyLevelLook(..., visualScale)` e `vs = FLOOR_SPOTS[id] and FLOOR_VISUAL_SCALE or 1` nas duas chamadas de `updateMachineVisual`.
 - **Testes:** loadstring OK; Play 25 maquinas v90; console limpo; gaps 0,04–0,15; PE 8/11/5/7 nas 4 do andar; video sem serrilhado. Save 198.
+
+## Atualizacao 2026-12-24 (versao salva 200)
+- **FactoryShellBuilder v2 (novo, ServerScriptService.Services):** casco tecnologico construido no plot reclamado via `PlotService.OnPlotReady`/`OnPlotReleased` ligados no `Boot`: 867 partes por plot (paredes externas altas x/z ±47,95 y 7,5-28,6 com paineis, janelas glass, grelhas, LEDs e faixas neon/gold; 15 pilares com neon/bandas/capitel; cintas de topo, 9 travessas e 33 diagonais de trelica; telhado y 29,1 com 8 claraboias, exaustores, AC, antenas e cupula; tubos laterais + traseiro com clamps/valvulas/descidas e 2 dutos; 2 escadas de servico com gaiola + 2 ladders traseiras; placa "AI FACTORY"). Tudo `CanCollide=false`, `CanQuery=false`, `CastShadow=false`.
+- **Testes:** `loadstring` OK; Play Plot_4 v2 867 partes, console limpo, folga janela/painel 0,09; video ok (fachada, telhado, interior, escada). Save 200.
