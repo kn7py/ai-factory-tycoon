@@ -556,3 +556,8 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 - **`InventoryService` v102:** `applyBuffs` so mantem o timer e o atributo `SpeedSurgeUntil` (sem `WalkSpeed`, sem `SpeedSurgeOrig`/`SPEED_SURGE_BONUS`); `freezePulse` so define `FrozenUntil` (sem `WalkSpeed`, sem `FrozenOrig`). O servidor nunca escreve `WalkSpeed`.
 - **`ClientMain` v102:** `applyMovement` e o unico lugar que define `WalkSpeed`: base do passe sprint (22) ou 16, +16 com Speed Surge, ×0,3 com `FrozenUntil`; reagenda no fim dos timers (`MOVE.freezeScheduled`).
 - **Testes:** Play como dono (VIP ABSOLUTO, sprint=true): 22 → 38 no uso → 38 apos respawn → 22 no fim (nao 16); congelado 6,6 → 22; Output limpo; DataStore real inalterado. Save 217 (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 218): hitbox no telhado do casco
+
+- **`FactoryShellBuilder` v3:** `add` com `opts.collide` (default false); nova `ShellRoofHitbox` invisivel (96×1×96 em y=29,1; `CanCollide=true`, `CanQuery=false`) impede atravessar o teto.
+- **Testes:** Play como dono (VIP ABSOLUTO): DesignVersion v3, 1 parte com colisao; queda de y=36 pousa em cima do telhado (root 32,60); salto do mezanino com salto turbo para em root 26,49 (bate na hitbox em 28,6); Output limpo; DataStore real inalterado. Save 218 (TeamCreate).
