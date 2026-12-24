@@ -575,3 +575,8 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 
 - **FactoryFloorBuilder (v107):** a rampa lateral (`SideStairRamp`) tinha a base 18 studs ao lado da escada (z=∓30) e quem chegava a escada (z=∓12) nao tinha por onde subir. A rampa foi refletida: base (chao, Y=0) agora em z=∓12 (na escada) e topo (Y=12,7) em z=∓30 (mezanino), inclinacao 35 graus, `CanCollide=true`, `Transparency=1`, `CanQuery=false`. Espessura 0,6 → 2,0 studs. O `SideStairBridge` acompanhou (topo da rampa em z=∓30).
 - **Playtest (como dono, VIP ABSOLUTO):** `UpperFloor` DesignVersion v107, 2 `SideStairRamp` com Z=[-30,73,-11,61]/[11,61,30,73] e Y=[0,00,13,86]; Output limpo; DataStore real inalterado (lastSeen 1798052503).
+
+## Atualizacao 2026-12-24 (versao salva 224): marcas neon na rampa lateral
+
+- **FactoryFloorBuilder (v108):** adicionadas marcas neon discretas (cyan, transparency 0,35/0,45, CanCollide=false, CanQuery=false, CastShadow=false) no inicio da rampa (`SideStairMark`, patamar no chao, z=∓12) e ao longo da rampa e do passadico (`SideStairStripe`, 3 na rampa + 2 no bridge). 2 marks + 10 stripes por mezanino (5 por lado). Sem alteracao da rampa/bridge.
+- **Playtest (como dono, VIP ABSOLUTO):** DesignVersion v108; parts=347; Output limpo; DataStore real inalterado.

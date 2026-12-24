@@ -585,3 +585,8 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 
 - **FactoryFloorBuilder (v107):** `SIDE_BASE_Y`  -1,0 → 0,0 (base no chao); rampa refletida (`CFrame.Angles(-sgn * sideAngle, ...)` e offsets `+0.3*sideCos`/`+sgn*0.3*sideSin`); sza/szb trocados (base z=∓12, topo z=∓30); espessura 0,6 → 2,0. `Version` "v107".
 - **Testes (Play como dono, VIP ABSOLUTO):** DesignVersion v107; rampas Z=[-30,73,-11,61]/[11,61,30,73], Y=[0,00,13,86], sizeY=2,0; Output limpo; DataStore real inalterado (lastSeen 1798052503). Save **220** (TeamCreate).
+
+## v106 — Marcas neon na rampa lateral (versao 224)
+
+- **FactoryFloorBuilder (v108):** adicionadas marcas neon discretas (cyan, transparency 0,35/0,45, CanCollide=false, CanQuery=false, CastShadow=false) no inicio da rampa (`SideStairMark`, patamar no chao, z=∓12) e ao longo da rampa e do passadico (`SideStairStripe`, 3 na rampa + 2 no bridge). 2 marks + 10 stripes por mezanino (5 por lado). Sem alteracao da rampa/bridge.
+- **Testes (Play como dono, VIP ABSOLUTO):** DesignVersion v108; parts=347; Output limpo; DataStore real inalterado. Save **224** (TeamCreate).
