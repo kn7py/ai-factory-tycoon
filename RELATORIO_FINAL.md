@@ -532,3 +532,10 @@ Transformação visual e de mecânica pedida pelo dono (referências de data cen
 - **MachineFx (bug encontrado):** `register` desistia em silencio se `inst:FindFirstChild("Hub")` fosse nil ou se os atributos ainda fossem 0; o modelo FXAnimated chega antes dos filhos/atributos -> **0/93** modelos animavam em Play (antes da correcao).
 - **Correcao (v98):** `retryArmed` + ligacoes `ChildAdded`/`AttributeChanged` para voltar a chamar `register` quando o Hub/atributos chegarem; `unregister` limpa `retryArmed`.
 - **Testes em Play:** simulacao (tag antes do Hub / antes dos atributos) passou de "nao anima" para "anima"; no jogo, 30/30 modelos a <=190 studs da camara animam (os outros 63 estao fora do limite MAX_DIST=190); Output limpo; `loadstring` OK. `save_place` **212** (TeamCreate).
+
+## Atualizacao 2026-12-24 (versao salva 213): cooldown restante no botao USAR da mochila (v99)
+
+- **Pedido:** mostrar no botao USAR da mochila o cooldown restante da Bomba de Empurrao e do Pulso de Congelamento.
+- **Servidor:** `InventoryService.use` publica `player:SetAttribute("ItemReady_" .. id, workspace:GetServerTimeNow() + cooldown)` ao aplicar o cooldown (base de tempo sincronizada com o cliente).
+- **Cliente (`ClientMain`):** em `renderSocial`, o botao USAR de itens com `def.Cooldown > 0` e guardado em `panelExtra.bagCd[id]` e nasce com `"aguarde Ns"` se o cooldown ainda corre; o Heartbeat (cada 15 ticks) actualiza a contagem e volta a `"USAR"` dourado no fim. Sem `local` novo no topo.
+- **Testes em Play:** atributo definido no uso e chega ao cliente; 2o uso de pushBomb recusado; painel SOCIAL: Bomba de Empurrao "aguarde 7s", Pulso de Congelamento "aguarde 10s" (cinza); outros itens "USAR" dourado; depois do fim volta a "USAR". Output limpo; sem gravar o perfil (MemoryOnly). `save_place` **213** (TeamCreate).

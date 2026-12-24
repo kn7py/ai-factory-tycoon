@@ -546,3 +546,7 @@ Se a economia mudar, mude só `EconomyService.computeRates`. O cartão e o `paga
 - **Padrao do bug do Lobby nos scripts do cliente (v98):** IntroController e EnvironmentMain sem o padrao (sem return de topo; FindFirstChild so em GUI proprio). MachineFx tinha: `register` saia em silencio se o Hub (FindFirstChild) ou os atributos ainda nao tinham chegado -> 0/93 modelos FXAnimated animavam em Play.
 - **Fix:** `retryArmed` + `ChildAdded`/`AttributeChanged` para re-tentar o `register` quando o Hub/atributos chegarem; `unregister` limpa.
 - **Testes:** simulacao com Hub/atributos atrasados passou a animar; 30/30 modelos a <=190 studs animam; Output limpo; save 212.
+
+## Atualizacao 2026-12-24 (versao salva 213)
+- **Cooldown no botao USAR (v99):** InventoryService publica `ItemReady_<id>` no player (GetServerTimeNow + cooldown); ClientMain guarda os botoes da mochila com cooldown em `panelExtra.bagCd` e o Heartbeat (15 ticks) mostra "aguarde Ns" e volta a "USAR" dourado.
+- **Testes:** atributo no uso e visivel no cliente; painel SOCIAL: Bomba "aguarde 7s", Pulso "aguarde 10s", resto "USAR"; volta a "USAR" no fim; Output limpo; save 213.
