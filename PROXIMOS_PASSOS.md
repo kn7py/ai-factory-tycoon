@@ -265,7 +265,19 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **FactoryShellBuilder (v22):** adicionadas 6 hitboxes invisiveis `ShellWallHitbox` nas paredes do casco para impedir jogadores de atravessar: laterais (2, 10x28,6x94, de y=0 a y=28,6), traseira (1, 94x28,6x4), frente laterais (2, 15,6x28,6x4) e frente superior (1, 24,4x6,3x4). Todas com CanCollide=true, Transparency=1, CanQuery=false, CanTouch=false, CastShadow=false. Rampa lateral, trigger e handler do telhado (v16) mantidos.
 - **Verificacao (Play como dono, VIP ABSOLUTO):** DesignVersion v22; 6 hitboxes; jogador bloqueado pelas paredes laterais (testado: teleport para dentro do plot, caminhada em direcao a parede para em x≈-98,4, antes da parede em x≈-103,9). Output limpo; DataStore real inalterado. Save **241** (TeamCreate).
 
-## Atualizacao 2026-12-24 (versao salva 242): detalhe decorativo nos corredores e beiradas (estilo PCB)
+## Atualizacao 2026-12-24 (versao salva 251): teste de percurso completo no Play (teclado e camera)
+
+- **FactoryShellBuilder (v22 → v31):**
+  - Hitboxes laterais afinadas de 10,0 para 1,0 de espessura (para permitir acesso aos degraus da escada de servico).
+  - Rampa `ShellLadderRamp` redimensionada de 4x29x4@y=14,5 para 4x24x4@y=17,0 (para nao bloquear ao nivel do chao).
+  - Degraus `ShellLadderStep` alargados de 0,5 para 2,0 em X e engrossados de 0,5 para 2,0 em Y; profundidade aumentada de 0,9 para 1,9 em Z.
+  - `ShellLadderTopRamp` alargado de 1,6x0,6x1,6 para 4,0x2,0x4,0; rotacao de 15 graus removida (agora horizontal).
+  - `WALL_X` movido de 47,95 para 47,5 (mais espaco junto a escada).
+  - Versao bumpada v22 → v31.
+- **ShellLadderExitHandler (Script):** corrigido bug `worldPos = exit.plot:GetPivot():PointToWorldSpace(exit.part.Position)` → `worldPos = exit.part.Position` (posicao ja em world space, resultava em coordenada errada). Limiar Y alterado de 10 para 28 (evita triggers falsos).
+- **Testes (Play como dono, VIP ABSOLUTO):** jogador spawna em Plot_4. Plataformas `ServiceLadderPlatform` e `ServiceLadderPlatform2` testadas (caminhavel sem cair). Descida pelo telhado testada (handler teleporta de y=29,5 para y=3). Hitboxes testadas (jogador bloqueado pelas paredes). Output limpo. DataStore real inalterado.
+- **Pendencias:** escada de servico (degraus verticais, 0,85 de espacamento) nao e caminhavel por MoveTo/jump; rampa `ShellLadderRamp` e vertical (90 graus), nao caminhavel; `SideStairRamp` (37,7 graus) faz jogador deslizar. Estes sao problemas de design de nivel que requerem mudancas adicionais.
+- **Save:** versao 251 (TeamCreate).
 
 - **Novo `Workspace.CorridorDecor`:** 4516 partes decorativas no estilo PCB (traces, vias, LEDs, chips) distribuidas em 26 subpastas:
   - 14 corredores horizontais entre plots (22 partes cada, traces + vias + LEDs + chips)
