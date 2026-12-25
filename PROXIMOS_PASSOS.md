@@ -312,3 +312,10 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - Boot: require/init/start do LaserService, remote RequestToggleLaser.
 - EconomyService.snapshot: adicionado laserDoorOwned.
 - ClientMain: botao de toggle do laser (visivel quando dono possui).
+
+## v265 - Correcao de walkability (escadas/rampas)
+- FactoryShellBuilder: steps da escada de servico alterados de 0.85 para 0.5 de espacamento vertical, com offset horizontal de 1.0 por degrau (escada em ziguezague substituida por escada reta). Steps redimensionados de 2.0x2.0x2.0 para 1.2x0.4x2.0.
+- FactoryShellBuilder: ShellLadderRamp (parede vertical 90 graus) substituida por rampa a 45 graus (0.6x34.0).
+- FactoryFloorBuilder: SideStairRamp reduzida de ~33.7 para ~26.9 graus (distancia horizontal 18->24) para evitar deslizamento.
+- FactoryShellBuilder: escada Z-axis (parede traseira) steps corrigidos (espacamento 0.9->0.5, offset horizontal adicionado).
+- Testado em Play: jogador subiu escada de servico de Y=3 ate Y=27.6. Jogador subiu rampa lateral de Y=6 ate Y=12.5 sem deslizar.
