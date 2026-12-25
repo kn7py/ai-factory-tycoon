@@ -291,3 +291,10 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **Bug corrigido:** o cliente não detectava quando `FrozenUntil` era definido no servidor (atributo no Humanoid). `applyMovement` só era chamado em `CharacterAdded`, `StateChanged` e tarefas agendadas. Agora `CharacterAdded` e o bloco inicial registram `hum:GetAttributeChangedSignal("FrozenUntil"):Connect(applyMovement)`, de modo que o congelamento é aplicado imediatamente.
 - **Teste:** jogador congelado vai a 0,3x velocidade (ex.: 22 → 6,6 com passe sprint) e volta a 22 quando `FrozenUntil` expira ou é limpo. Verificado em Play via simulação de `FrozenUntil` no Humanoid.
 - **Nota:** `DataService.MemoryOnly` permanece `false` (perfil real `PlayerData_v1`/`User_10482391990` intacto).
+
+## Ajuste v32 — hitbox do telhado simplificada (FactoryShellBuilder)
+
+- **Antes:** `ShellRoofHitbox` 96×1,0×96 em y=29,1 (cobria 28,6..29,6).
+- **Depois:** 96×0,7×96 em y=28,95 (cobre 28,6..29,3).
+- **Motivo:** as paredes terminam em 28,6 (WALL_TOP) e os paineis do telhado vao de 28,9 a 29,3 (ROOF_Y=29,1, espessura 0,35). A extensao de 29,3 a 29,6 era desnecessaria. Os exaustores (base em y=29,5) ficam acima da hitbox mas nao precisam de colisao propria.
+- **Versao salva:** 254 (FactoryShell v32).
