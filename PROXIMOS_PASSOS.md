@@ -334,3 +334,19 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **`ItemConfig`:** Desc do `laserDoor` corrigida (o botao de ligar/desligar fica na tela, nao na loja).
 - **`EconomyService`:** sem mudancas (`laserDoorOwned` no snapshot continua a alimentar o botao).
 - **Testes (Play, harness temporario so em Play, `MemoryOnly=true`):** `use` cria `LaserDoor_<UserId>` no centro da porta (12x4x0,5, vermelho, transp 0,3, CanCollide=false, CanTouch/CanQuery true); 2o uso recusado sem consumir; toggle off 0,9/(80,80,80) e on volta a 0,3/(255,0,0); dono encostado no laser fica com vida 100; `OnPlotReleased` remove e `OnPlotReady` recria; remoto do cliente liga/desliga e replica; botao `LaserToggleGui.ToggleLaser` visivel com `laserDoorOwned=true`, texto `Laser: ON`; Output sem erros; perfil real intacto. Save **267**.
+
+## Teste de percurso (sem alteracao de codigo): escada de servico, rampa invisivel do telhado e escada lateral
+- **Metodo:** Play (dono, VIP ABSOLUTO), harness temporario em ServerScriptService (removido no fim), Humanoid real (WalkSpeed 16, JumpHeight 7,2) com `Humanoid:MoveTo`. Caminhada a pe com salto so quando travado. Posicoes em coordenadas locais do `Plot_4` (pivot em world (-56, 0, 200)).
+- **1) Chao -> telhado pela escada de servico (esquerda, z=-12): NAO CHEGA AO TELHADO.**
+  - No piso, andando -x em z=-12 a partir de x=-32: o jogador para em x=-40,9 (fundo dos degraus tapa o vao; a base da escada comeca dentro do `ShellWallHitbox`, x -48..-47).
+  - Subida possivel: pulando do lado do piso (~x=-46, z=-10) para cima dos degraus; sobe grounded de Y raiz 8,6 ate 27,6 e trava em (x~2,1; z=-12) sob o `ShellRoofHitbox` (fundo 28,6 = topo do ultimo degrau 28,6). Fica ~1,7 stud abaixo do telhado (topo 29,3), sem abertura.
+  - As outras 3 escadas (direita: x 49,95..104,95 em z=12; duas de tras: x=+-12, z 49,9..104,9) sobem para FORA do casco e terminam no ar (~55 studs da parede), sem ligacao ao telhado (alturas: degrau 1 topo 1,1; degrau 56 topo 28,6).
+- **2) Telhado -> chao pela rampa invisivel (`ShellLadderRamp`): a descida funciona.**
+  - Esquerda: do telhado (raiz 32,3) em (-40, -24), andando -x e depois +z: entra na rampa em x~-48,8, desce grounded ate ao fundo (z~0), cai ~6 studs para o `PlotBase` (topo y=-1; raiz 2,0) em (-49,45; 2,8); vida 100.
+  - Direita: mesma descida; mas em z~21,7 a rampa cruza a `SideStairRamp` (sobe de z=9,1 a z=33,1) e o jogador sobe nela, parando em pe em (49,47; raiz 12,6; 24,1).
+  - **Armadilha no telhado:** andar na borda esquerda do telhado em z=-12 (a menos de 4 studs de (-49,45; 29,5; -12)) dispara o `ShellLadderExitHandler` (teleporta para y=3) e o jogador cai FORA do plot no chao do mapa (local ~(-50,9; y=-2; -11,8)). O mesmo no lado direito em z=+12.
+- **3) Volta ao chao pela escada lateral (`UpperFloor`): bloqueada nos dois sentidos.**
+  - Do mezanino (Deck, raiz 15,2) pelos vaos para a ponte: anda ate x=-44,0 e para em x=-46,5 porque o `ShellWallHitbox` (x -48..-47, y 0..28,6) atravessa a ponte. Ao forcar o alvo, cai da ponte e fica preso em cima de uma peca (raiz 11,0) junto a parede.
+  - Do chao pela `SideStairRamp` esquerda (x=-48,8): sobe de z=-8,7 a z=-10,9 e trava no `ShellLadderRail` de (-48,9; -11,5), que e collide e cruza a rampa. O mesmo poste bloqueia o lado direito em z~11,5.
+  - Direita depois da rampa do telhado: em z~24 na `SideStairRamp`; a andar -z sobe para a `ShellLadderRamp` invisivel e trava no `ShellLadderRail` em z~13,0 (raiz 19,3); a andar +z chega ao topo da escada lateral e a ponte e bloqueada pelo `ShellWallHitbox` em x~46,5.
+- **Nada foi alterado no place** (save 267 continua); harness removido; perfil real intacto.
