@@ -285,3 +285,9 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
   - 4 beiradas do mapa (Norte, Sul, Leste, Oeste) com grades de traces + vias + LEDs + chips (345-694 partes cada)
 - **Propriedades:** todas as partes `Anchored=true, CanCollide=false, CanQuery=false, CanTouch=false, CastShadow=false` (sem colisao, sem bloquear jogadores).
 - **Verificacao (Edit):** 4516 partes, 0 bad props. Output limpo. Save **242** (TeamCreate).
+
+## Ajuste v66 — freeze pulse end to end (ClientMain)
+
+- **Bug corrigido:** o cliente não detectava quando `FrozenUntil` era definido no servidor (atributo no Humanoid). `applyMovement` só era chamado em `CharacterAdded`, `StateChanged` e tarefas agendadas. Agora `CharacterAdded` e o bloco inicial registram `hum:GetAttributeChangedSignal("FrozenUntil"):Connect(applyMovement)`, de modo que o congelamento é aplicado imediatamente.
+- **Teste:** jogador congelado vai a 0,3x velocidade (ex.: 22 → 6,6 com passe sprint) e volta a 22 quando `FrozenUntil` expira ou é limpo. Verificado em Play via simulação de `FrozenUntil` no Humanoid.
+- **Nota:** `DataService.MemoryOnly` permanece `false` (perfil real `PlayerData_v1`/`User_10482391990` intacto).
