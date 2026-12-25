@@ -304,3 +304,11 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - DataService.loadPlayer: preserve pendingOffline around applyProfile.
 - EconomyService.snapshot: added pendingOffline field.
 - Tested: popup shows correct tokens/data/seconds.
+
+## v263 - Laser de porta (nova feature)
+- ItemConfig: adicionado item "laserDoor" (200 gemas).
+- LaserService: novo servico que coloca laser na porta da fabrica, mata outros jogadores ao tocar, toggle on/off pelo dono.
+- InventoryService.use: ao usar laserDoor, seta data.laserDoorOwned e coloca o laser.
+- Boot: require/init/start do LaserService, remote RequestToggleLaser.
+- EconomyService.snapshot: adicionado laserDoorOwned.
+- ClientMain: botao de toggle do laser (visivel quando dono possui).
