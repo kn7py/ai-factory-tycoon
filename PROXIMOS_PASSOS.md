@@ -319,3 +319,9 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - FactoryFloorBuilder: SideStairRamp reduzida de ~33.7 para ~26.9 graus (distancia horizontal 18->24) para evitar deslizamento.
 - FactoryShellBuilder: escada Z-axis (parede traseira) steps corrigidos (espacamento 0.9->0.5, offset horizontal adicionado).
 - Testado em Play: jogador subiu escada de servico de Y=3 ate Y=27.6. Jogador subiu rampa lateral de Y=6 ate Y=12.5 sem deslizar.
+
+## v266 - Objetos decorativos do spawn espalhados pelo mapa com hitbox
+- **PcbDetail (lobby/spawn):** os 84 componentes 3D (10 capacitores C1..C10, 10 resistores R1..R10, 4 chips U1..U4, 4 indutores L1..L4, 4 cristais Y1..Y4, 4 coin cells BT1..BT4, 4 headers J1..J4, 8 parafusos, 12 SMD Tant, 24 LEDs; 312 partes) foram movidos do piso do lobby para 4 faixas livres do mapa (N z 347..420, S z -418..-347, E x 465..690, W x -690..-465), com base no chao y=-2. Zonas: N=23, S=18, E=21, W=22; bounds X[-684..665] Z[-408..397]; 0 sobreposicoes com o cenario e entre grupos.
+- **Hitboxes:** nova pasta `Lobby.LobbyDetail.MapDetail.PcbDetail.Hitboxes` com 84 Parts invisiveis (`<id>_Hitbox`, AABB de cada componente, Anchored, CanCollide=true, CanQuery=false, CanTouch=false, CastShadow=false, Transparency=1). As pecas visuais continuam CanCollide=false.
+- **Ficou no lobby:** a arte plana do PCB (Traces, Vias, Silkscreen, Labels) continua embutida no piso (abaixo de y=0, invisivel); nenhum componente visivel resta acima do piso em x/z +-74.
+- **Teste (Play, Server):** 84 hitboxes; jogador teleportado ao lado do C1_Hitbox (495; 190) e com MoveTo ao centro parou a 0,53 studs da face (dx 9,08 > meia largura 8,55), sem entrar na hitbox; Output limpo; perfil real intacto. Save **266**.
