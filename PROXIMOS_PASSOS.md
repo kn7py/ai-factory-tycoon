@@ -462,3 +462,14 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
   - O `sixseven` ficou com o movimento certo: um braco sobe enquanto o outro desce (`armL = -0.3 - 0.85*max(0,s)`, `armR = 0.3 + 0.85*max(0,-s)`, `s = sin(clock*5 + phase)`), joelhos alternados e cabeca a balancar ao mesmo tempo.
 - **Testes (Play, dono, Plot_12; sem gravar perfil):** `loadstring` OK nos 3 scripts. `jointAngles` em modo emote: sixseven da armL -17 -> -57 e armR 30 -> 17 (alterna), robot alterna -28/-6/-63 com armR simetrico, cheer fixo em -74/-74, spin com bracos fixos e corpo a rodar. `placeLaser` devolveu true: `Sensor` 26 x 11 x 1,2 em (-56, 6, -153) e `Line1..Line6` 26 x 0,16 x 0,16 de y 1,42 a 10,58. Dono levado para dentro do laser: `Touched` disparou (LeftLowerLeg, RightFoot, LeftFoot, LeftUpperLeg, RightUpperLeg, RightLowerLeg) e a vida ficou em 100 - o dono nao morre. Servidor sem erros. Save **290**.
 - **Nao verificado em execucao:** a morte de um segundo jogador (so existe um player no Play; a regra e a mesma linha de codigo validada pelo disparo do `Touched` e pela imunidade do dono) e o sixseven visto no modelo 3D (so a matematica das juntas foi conferida).
+
+## v292 - Laser mata intruso com Humanoid (teste com clone) e sem pastas duplicadas
+- **Regra de morte mudou em `LaserService`:** o handler do `Sensor` ja nao usa `Players:GetPlayerFromCharacter`. Agora pega o `Humanoid` do modelo tocado e mata se ele nao for o `player.Character` do dono (`hum.Parent == ownerChar` -> ignora). Assim mata qualquer personagem intruso (jogador ou clone/NPC com Humanoid) e o dono passa sempre. `Players` deixou de ser preciso no script.
+- **`setVisual` agora le as pecas da pasta:** percorre `ls.folder:GetChildren()` (BasePart com nome `Line*`) e o `Sensor` da pasta, em vez de usar as referencias guardadas. `toggle` passou a refletir sempre no que esta no plot.
+- **Duplicados:** `placeLaser` apaga uma pasta `LaserDoor_<UserId>` antiga antes de criar a nova, por isso fica um laser por plot mesmo que a funcao seja chamada duas vezes.
+- **Teste com dois personagens (Play, Plot_12, laser do teste; perfil nao carregou neste Play):** intruso criado com `char:Clone()` (o `Archivable` do personagem e `false`, tem de ser posto a `true` antes do `Clone`), `Humanoid` com 100. Resultados:
+  - laser ON: intruso `100 -> 0` em 2 s (morto) e dono `100` (vivo);
+  - `toggle(false)`: `Line1` transparencia 0,85, cor (80,80,80), `Sensor.CanTouch = false`; intruso novo ficou em `100`;
+  - `toggle(true)`: o mesmo intruso foi a `0` e o dono continuou em `100`.
+  - 1 so pasta `LaserDoor_10482391990` no plot. Servidor sem erros. Save **292**.
+- **Nota:** os dois clones foram apagados no fim do teste e o Play foi parado; nada foi gravado no perfil.
