@@ -298,3 +298,9 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
 - **Depois:** 96×0,7×96 em y=28,95 (cobre 28,6..29,3).
 - **Motivo:** as paredes terminam em 28,6 (WALL_TOP) e os paineis do telhado vao de 28,9 a 29,3 (ROOF_Y=29,1, espessura 0,35). A extensao de 29,3 a 29,6 era desnecessaria. Os exaustores (base em y=29,5) ficam acima da hitbox mas nao precisam de colisao propria.
 - **Versao salva:** 254 (FactoryShell v32).
+
+## v259 - Offline reward path fixed
+- VipAbsoluto.ensureResources: removed pendingOffline reset (was zeroing every tick).
+- DataService.loadPlayer: preserve pendingOffline around applyProfile.
+- EconomyService.snapshot: added pendingOffline field.
+- Tested: popup shows correct tokens/data/seconds.
