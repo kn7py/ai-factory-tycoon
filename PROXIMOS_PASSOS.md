@@ -384,3 +384,11 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
   - Direita, chao -> mezanino: (20.7, raiz 3.00, -3.0) -> z-9.05 raiz 4.64 -> z-17.05 8.97 -> z-23.95 13.30 -> patamar (20.70, 15.10, -28.11) -> deck (15.24, 15.20, -29.03) -> (0.90, 15.20, -29.94), Running/Metal, vida 100. Descida: deck -> patamar (19.65, 15.20, -29.24) -> chao (20.68, 2.98, -4.04), vida 100.
   - Esquerda, chao -> mezanino: (-20.7, 3.00, -3.0) -> 4.48 @ z-8.81 -> 9.15 @ z-16.90 -> 13.35 @ z-24.03 -> patamar 15.18 @ z-28.21 -> deck (-15.05, 15.20, -29.06) -> (-9.08, 15.20, -29.86), Running/Metal, vida 100.
   - Output sem erros nem warnings; harness removido; perfil real intacto. Save **273**.
+
+## v274 - Botao do laser no ClientMain: visibilidade/texto no render loop e texto so apos confirmacao do servidor
+- **`ClientMain` (StarterPlayerScripts):**
+  - `remotes.StateChanged`: removida a linha que atualizava `panelExtra.laserBtn.Visible`; o handler so guarda `state = s`.
+  - Render loop (junto ao bloco do `uiTick`/`buffHud`): le `state.laserDoorOwned` e atualiza o botao: `lb.Visible = owned` e `lb.Text = panelExtra.laserOn and "Laser: ON" or "Laser: OFF"` (so escreve quando muda).
+  - `panelExtra.buildLaserBtn()`: `panelExtra.laserOn = true` (laser nasce ligado no `LaserService.placeLaser`); `btn.Activated` so faz `remotes.RequestToggleLaser:FireServer(not panelExtra.laserOn)` (sem alterar o texto localmente).
+  - `remotes.ActionResult`: quando `ok`, `message == "Laser ligado"` -> `panelExtra.laserOn = true`; `message == "Laser desligado"` -> `panelExtra.laserOn = false` (mesmas mensagens que o `LaserService.start()` envia). O toast/som continuam iguais.
+- **Testes (Play, dono, VIP ABSOLUTO, harness temporario; sem gravar perfil):** `LaserService.install` -> snapshot `laserDoorOwned=true` -> botao `Visible=true`, `Text="Laser: ON"`. `RequestToggleLaser:FireServer(false)`: texto imediato e a 0,05 s continua `"Laser: ON"`; laser no servidor passa a transparency 0,90 / (80,80,80); ActionResult -> texto `"Laser: OFF"` (a 0,75 s). `FireServer(true)`: texto imediato `"Laser: OFF"`; laser 0,30 / (255,0,0); ActionResult -> `"Laser: ON"`. Com `data.laserDoorOwned=false` no snapshot o botao fica `Visible=false` e volta a `true` quando o snapshot repoe `true`. Output sem erros nem warnings. Save **274**.
