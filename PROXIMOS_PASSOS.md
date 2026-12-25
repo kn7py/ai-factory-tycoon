@@ -473,3 +473,20 @@ Documentos: `RELATORIO_FINAL.md`, `fase9-ledger.md`, `PROMPT_AI_Factory_Tycoon.m
   - `toggle(true)`: o mesmo intruso foi a `0` e o dono continuou em `100`.
   - 1 so pasta `LaserDoor_10482391990` no plot. Servidor sem erros. Save **292**.
 - **Nota:** os dois clones foram apagados no fim do teste e o Play foi parado; nada foi gravado no perfil.
+
+## v296 - Loja com placas graficas novas e desenhos 3D proprios por item
+- **`ReplicatedStorage.Shared.Modules.ShopArt` (novo ModuleScript):** monta modelos 3D pequenos para cada item da loja, um desenho diferente por `Id`, para nao repetir imagens. Funcoes: `ShopArt.build(id)` (devolve um `Model`) e `ShopArt.attach(parent, id, position, size)` (cria um `ViewportFrame` com camera e modelo dentro). Desenhos: `roboExtra`, `boost15`, `boost1h`, `dataPack`, `pushBomb`, `freezePulse`, `pushShield`, `speedSurge`, `dataMagnet`, `laserDoor`, `gems100`, `gems500`, `gems1200`, `pacoteInicio`, `vip`, `x2Tokens`, `autoCollect`, `x2Data`, `sprint`, `saltoTurbo`, `modeloNeural`, `modeloQuantum`, `modeloSingularidade`, mais um `default` (caixa) para ids sem desenho.
+- **Cards de gema (`ClientMain.renderGemCard`):** o `ImageLabel` foi trocado por um `ViewportFrame` do `ShopArt.attach(card, item.Id, ...)` com `UICorner` de 9. Cada item mostra o seu modelo, em vez da mesma imagem `81002870705036` usada por 7 itens.
+- **Linhas da loja (`ClientMain.renderShopRow`):** o `Thumb` passou de `ImageLabel` para `Frame` com `ClipsDescendants` e um `ViewportFrame` 3D de 68x68. A imagem so aparece (`Pic`) quando o id nao tem desenho proprio.
+- **Placas graficas (`ClientMain.buildShowcaseGpu`):** o `else` dos niveis passou a `elseif tier == 4` e entraram 6 desenhos novos, todos diferentes:
+  - tier 5 `Reator de Fusao`: base, coluna com plasma Neon e 3 bobinas com aro Neon.
+  - tier 6 `Amplificador Quantico`: pedestal, pilar, orbe com nucleo e 3 aneis pontilhados (14 esferas cada, eixos xy/xz/yz) mais 4 nos.
+  - tier 7 `Estacao de Equipe`: base, dois modulos com ecra Neon, antenas e um feixe com hub e pacotes.
+  - tier 8 `Ponte de Inferencia`: deck, dois pilares com faixa Neon e feixe com pacotes de dados.
+  - tier 9 `Criostase Quantica`: base, tanque `Glass`, nucleo Neon, tampas, 3 aneis de gelo pontilhados e 4 lascas.
+  - tier 10 `Laboratorio Neural`: prato, cerebro holografico (3 esferas), haste e 6 neuronios com sinapses.
+  - Ajudantes novos dentro da funcao: `vCyl` (cilindro em pe), `ringY`, `ringZ` e `dotsRing` (anel de esferas).
+- **Problema corrigido:** os aneis feitos com cilindro fino eram discos cheios e tapavam o orbe da GPU Neural; passaram a aneis pontilhados.
+- **Testes:** `loadstring` OK em `ClientMain` e `ShopArt`. Os 10 niveis de GPU montam sem erro com 31/47/51/41/15/51/16/13/51/18 partes. Os 23 ids de item montam (5 a 20 partes cada) e o `attach` cria o `ViewportFrame` com camera. Vistos no viewport do Studio: reator com bobinas, orbe com aneis pontilhados, estacao, ponte, criostase e laboratorio. Nada de teste ficou no place.
+- **Nao verificado:** a loja aberta no ecra com os icones novos (o Play deste Studio abre sempre com o aviso de recompensa offline e o teclado nao abriu o painel). Falta abrir a LOJA e olhar os 10 cards.
+- Save **296**.
